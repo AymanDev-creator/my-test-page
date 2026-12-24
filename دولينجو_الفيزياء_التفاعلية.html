@@ -1,0 +1,2887 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>مغامرة الفيزياء الجامعية — رحلة الإتقان التفاعلية</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sticker style core tokens */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      --font-headline: 'Cairo', 'DM Sans', sans-serif;
+      --font-body: 'Cairo', 'DM Sans', sans-serif;
+      --font-label: 'Cairo', 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-ok: 0 6px 20px rgb(21 128 61 / 0.22);
+      --shadow-warn: 0 6px 20px rgb(217 106 0 / 0.22);
+      --shadow-stage-pink: 0 6px 0 #8f145c, var(--shadow-pink-deep);
+      --shadow-stage-ok: 0 6px 0 #0f5c2b, var(--shadow-ok);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* 2. Shared semantic & scale tokens */
+      --positive: #15803d;
+      --positive-bg: #dcfce7;
+      --on-positive-bg: #14532d;
+      --warning: #d96a00;
+      --warning-bg: #ffedd5;
+      --on-warning-bg: #7c2d12;
+      --error-bg: #fee2e2;
+      --on-error-bg: #7f1d1d;
+      --sky-bg: #e0f2fe;
+      --focus: var(--primary);
+
+      --display-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+      --subhead-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+      --label-size: 0.78rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* RTL + Math BiDi isolation */
+    .katex, .katex-display, .math-ltr, .mono-ltr {
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+    }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: var(--space-xs) 0;
+      margin: var(--space-sm) 0;
+    }
+    .math-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-container);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      margin: var(--space-xs) 0;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-weight: 700;
+    }
+
+    /* App Shell — Mobile-first Duolingo frame */
+    .app-shell {
+      max-width: 640px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: 5.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 900px) {
+      .app-shell {
+        max-width: 780px;
+      }
+    }
+
+    /* Top HUD Header (non-sticky per reset rule) */
+    header.hud-header {
+      position: static !important;
+      padding: var(--space-md) var(--space-md) var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .hud-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .brand-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: var(--shadow-pink);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-pill.streak { color: var(--warning); box-shadow: var(--shadow-warn); }
+    .stat-pill.xp { color: var(--primary); box-shadow: var(--shadow-pink); }
+    .stat-pill.level { color: var(--secondary); box-shadow: var(--shadow-grape); }
+
+    .overall-progress-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--shadow-sky);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .overall-progress-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .overall-progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .progress-fill.pink { background: var(--primary); }
+    .progress-fill.ok { background: var(--positive); }
+
+    /* Main Content Container */
+    .main-view {
+      padding: 0 var(--space-md) var(--space-lg);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Buttons & Interactive Chips */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) ease;
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .btn-ok {
+      background: var(--positive);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-ok);
+    }
+
+    .btn-ghost {
+      background: var(--surface-container);
+      color: var(--primary);
+      border: 2px solid var(--outline-variant);
+    }
+
+    .btn-danger {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card.sky { box-shadow: var(--shadow-sky); }
+    .card.grape { box-shadow: var(--shadow-grape); }
+    .card.ok { box-shadow: var(--shadow-ok); }
+
+    /* Quick Action Banner (Daily / Ambush / Weak Points) */
+    .quick-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .quick-tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-grape);
+      border: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      text-align: right;
+      cursor: pointer;
+      min-height: 44px;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .quick-tile:hover { transform: var(--lift); }
+    .quick-tile.amber { box-shadow: var(--shadow-warn); }
+    .quick-tile-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .quick-tile-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    /* Duolingo Winding Learning Path */
+    .chapter-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .chapter-banner {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      border-right: 6px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .chapter-block:nth-child(3n+2) .chapter-banner {
+      border-right-color: var(--secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .chapter-block:nth-child(3n+3) .chapter-banner {
+      border-right-color: var(--tertiary);
+      box-shadow: var(--shadow-sky);
+    }
+
+    .chapter-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .chapter-kicker {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .chapter-block:nth-child(3n+2) .chapter-kicker { color: var(--secondary); }
+    .chapter-block:nth-child(3n+3) .chapter-kicker { color: var(--on-surface-variant); }
+
+    .chapter-name {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 900;
+      color: var(--on-surface);
+    }
+    .chapter-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+
+    .winding-path {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-lg);
+      padding: var(--space-md) 0;
+      position: relative;
+    }
+
+    .stage-node-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      width: 100%;
+      max-width: 260px;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .stage-node-wrap.offset-right { transform: translateX(-42px); }
+    .stage-node-wrap.offset-left { transform: translateX(42px); }
+
+    .stage-circle {
+      width: 82px;
+      height: 82px;
+      border-radius: var(--rounded-full);
+      border: 4px solid var(--surface-container-low);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      font-weight: 900;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .stage-circle.unlocked {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-stage-pink);
+    }
+    .stage-circle.unlocked:hover { transform: scale(1.06) translateY(-2px); }
+    .stage-circle.unlocked:active { transform: translateY(3px); }
+
+    .stage-circle.completed {
+      background: var(--positive);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-stage-ok);
+    }
+    .stage-circle.completed:hover { transform: scale(1.05); }
+
+    .stage-circle.locked {
+      background: var(--surface-container-high);
+      color: var(--outline);
+      box-shadow: 0 5px 0 var(--outline-variant);
+      cursor: not-allowed;
+    }
+
+    .stage-badge-float {
+      position: absolute;
+      top: -10px;
+      left: -8px;
+      background: var(--warning);
+      color: var(--on-primary);
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-warn);
+    }
+
+    .stage-title-pill {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-align: center;
+      box-shadow: var(--shadow-sky);
+      color: var(--on-surface);
+    }
+    .stage-meta-sub {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* Lesson / Quiz Screen */
+    .lesson-top-bar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .ambush-banner {
+      background: var(--warning-bg);
+      border: 2px solid var(--warning);
+      color: var(--on-warning-bg);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 800;
+      animation: popIn var(--dur-long) var(--ease-bounce);
+    }
+
+    .remediation-banner {
+      background: var(--sky-bg);
+      border: 2px solid var(--tertiary);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 800;
+    }
+
+    .question-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      animation: popIn var(--dur-short) var(--ease-out);
+    }
+
+    .q-type-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: var(--rounded-full);
+      padding: 3px 12px;
+      font-size: var(--label-size);
+      font-weight: 800;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag.grape {
+      background: var(--surface-container);
+      color: var(--secondary);
+      border: 1.5px solid var(--secondary);
+    }
+    .tag.warn {
+      background: var(--warning-bg);
+      color: var(--on-warning-bg);
+    }
+
+    .q-prompt {
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.7;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* SVG Diagram Container */
+    .diagram-box {
+      background: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .diagram-box svg {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      display: block;
+    }
+    .diagram-caption {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* Options List */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      text-align: right;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-micro) ease, box-shadow var(--dur-micro) ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      transform: translateY(-2px);
+    }
+    .option-btn.selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .option-btn.correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-positive-bg);
+    }
+    .option-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-error-bg);
+    }
+
+    /* Fill-in-the-blank & Numerical Inputs */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .input-label {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--on-surface-variant);
+    }
+    .pill-input {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .pill-input:focus {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+
+    /* Step-by-Step Physics Solver */
+    .givens-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-right: 4px solid var(--tertiary);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .step-tracker {
+      display: flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .step-dot {
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 800;
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+    .step-dot.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .step-dot.done {
+      background: var(--positive-bg);
+      color: var(--on-positive-bg);
+    }
+
+    /* Feedback Sheet */
+    .feedback-panel {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      animation: popIn var(--dur-short) var(--ease-bounce);
+    }
+    .feedback-panel.ok {
+      background: var(--positive-bg);
+      border: 2px solid var(--positive);
+      color: var(--on-positive-bg);
+    }
+    .feedback-panel.bad {
+      background: var(--error-bg);
+      border: 2px solid var(--error);
+      color: var(--on-error-bg);
+    }
+
+    /* Dashboard & Stats Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-sky);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .metric-tile:nth-child(3n+1) { box-shadow: var(--shadow-pink); }
+    .metric-tile:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .metric-label {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-surface-variant);
+    }
+    .metric-val {
+      font-size: 1.7rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .badge-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-xs);
+      opacity: 0.45;
+      border: 2px dashed var(--outline-variant);
+    }
+    .badge-item.earned {
+      opacity: 1;
+      background: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .weak-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-right: 4px solid var(--error);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Bottom Tab Navigation (Mobile-first Duolingo bar) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 640px;
+      background: var(--surface-container-low);
+      border-top: 2px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-sm);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+      z-index: 40;
+      box-shadow: 0 -4px 20px rgb(124 82 170 / 0.12);
+    }
+    @media (min-width: 900px) {
+      .bottom-nav { max-width: 780px; border-radius: var(--rounded-lg) var(--rounded-lg) 0 0; }
+    }
+
+    .nav-tab {
+      min-height: 50px;
+      border: none;
+      background: transparent;
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease;
+    }
+    .nav-tab.active {
+      background: var(--surface-container);
+      color: var(--primary);
+    }
+
+    .hidden { display: none !important; }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(8px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 640px) {
+      .stage-node-wrap.offset-right { transform: translateX(-26px); }
+      .stage-node-wrap.offset-left { transform: translateX(26px); }
+      .quick-strip { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top HUD -->
+    <header class="hud-header" id="main-hud">
+      <div class="hud-brand-row">
+        <h1 class="brand-title">مغامرة <em>الفيزياء</em> الجامعية</h1>
+        <div class="hud-stats">
+          <div class="stat-pill streak" title="سلسلة الإجابات الصحيحة">
+            <i data-lucide="flame" width="16" height="16"></i>
+            <span id="hud-streak">0</span>
+          </div>
+          <div class="stat-pill xp" title="نقاط الخبرة">
+            <i data-lucide="sparkles" width="16" height="16"></i>
+            <span id="hud-xp">0</span> XP
+          </div>
+          <div class="stat-pill level" title="المستوى الحالي">
+            <i data-lucide="shield" width="16" height="16"></i>
+            <span>المستوى <span id="hud-level">1</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="overall-progress-card">
+        <div class="overall-progress-meta">
+          <div class="overall-progress-label">
+            <span>التقدم العام في المنهاج</span>
+            <span id="hud-progress-pct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="hud-progress-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost" onclick="switchTab('review')" style="padding: var(--space-xs) var(--space-md); font-size: 0.8rem;">
+          مراجعة (<span id="hud-due-count">0</span>)
+        </button>
+      </div>
+    </header>
+
+    <!-- View 1: Duolingo Learning Path -->
+    <main id="view-path" class="main-view">
+      <section class="quick-strip" aria-label="تحديات سريعة">
+        <button type="button" class="quick-tile amber" onclick="startSpecialMode('daily')">
+          <span class="quick-tile-title">التحدي اليومي الشامل</span>
+          <span class="quick-tile-sub" id="daily-status-text">5 أسئلة من كامل الفصول (+40 XP)</span>
+        </button>
+        <button type="button" class="quick-tile" onclick="startSpecialMode('srs')">
+          <span class="quick-tile-title">جلسة التكرار المتباعد</span>
+          <span class="quick-tile-sub" id="srs-status-text">الأسئلة المستحقة للمراجعة الآن</span>
+        </button>
+      </section>
+
+      <div id="learning-path-container"></div>
+    </main>
+
+    <!-- View 2: Review, Weak Points & Modes -->
+    <main id="view-review" class="main-view hidden">
+      <section class="card sky">
+        <h2 style="margin-top:0; font-size: var(--headline-size);">مركز محاربة النسيان</h2>
+        <p style="margin-top:0; color: var(--on-surface-variant);">
+          يعتمد النظام على التكرار المتباعد <bdi dir="ltr">(Spaced Repetition)</bdi> وتحدي الذاكرة المفاجئ: الأسئلة الخاطئة تتكرر سريعاً، والصحيحة تتباعد فتراتها.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm);">
+          <button type="button" class="btn btn-primary" onclick="startSpecialMode('comprehensive')">
+            مراجعة شاملة لجميع الفصول
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="startSpecialMode('weak')">
+            تدريب نقاط ضعفي (<span id="weak-btn-count">0</span>)
+          </button>
+          <button type="button" class="btn btn-ghost" onclick="startSpecialMode('daily')">
+            التحدي اليومي
+          </button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--space-sm);">
+          <h3 style="margin:0;">قائمة «نقاط ضعفي»</h3>
+          <span class="tag warn" id="weak-badge-count">0 أفكار</span>
+        </div>
+        <div id="weak-points-list" style="display:flex; flex-direction:column; gap: var(--space-sm);"></div>
+      </section>
+
+      <section class="card grape">
+        <h3 style="margin-top:0;">أسئلة مستحقة للمراجعة المتباعدة</h3>
+        <div id="srs-queue-preview" style="display:flex; flex-direction:column; gap: var(--space-xs);"></div>
+      </section>
+    </main>
+
+    <!-- View 3: Performance Dashboard -->
+    <main id="view-dashboard" class="main-view hidden">
+      <section class="metrics-grid">
+        <div class="metric-tile">
+          <span class="metric-label">الأسئلة المحلولة</span>
+          <span class="metric-val" id="dash-total-answered">0</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-label">إجابات صحيحة</span>
+          <span class="metric-val" style="color: var(--positive);" id="dash-correct">0</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-label">إجابات خاطئة</span>
+          <span class="metric-val" style="color: var(--error);" id="dash-wrong">0</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-label">تحتاج مراجعة الآن</span>
+          <span class="metric-val" style="color: var(--warning);" id="dash-due">0</span>
+        </div>
+      </section>
+
+      <section class="card sky">
+        <h3 style="margin-top:0;">نسبة إتقان الفصول والمواضيع</h3>
+        <div id="dash-chapters-mastery" style="display:flex; flex-direction:column; gap: var(--space-md);"></div>
+      </section>
+
+      <section class="card">
+        <h3 style="margin-top:0;">شارات الإنجاز</h3>
+        <div id="dash-badges" class="badges-grid"></div>
+      </section>
+
+      <section class="card grape">
+        <h3 style="margin-top:0;">سجل التقدم الدراسي</h3>
+        <div id="dash-history" style="display:flex; flex-direction:column; gap: var(--space-xs);"></div>
+      </section>
+
+      <section class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: var(--space-sm);">
+        <div>
+          <strong style="display:block;">إعادة ضبط التقدم</strong>
+          <span style="font-size: 0.85rem; color: var(--on-surface-variant);">يمسح جميع النقاط والمراحل المحلولة للبدء من جديد.</span>
+        </div>
+        <button type="button" class="btn btn-danger" id="reset-progress-btn" onclick="handleResetProgress(this)">
+          إعادة ضبط التقدم
+        </button>
+      </section>
+    </main>
+
+    <!-- View 4: Active Lesson / Quiz Arena -->
+    <main id="view-lesson" class="main-view hidden">
+      <div class="lesson-top-bar">
+        <button type="button" class="btn btn-ghost" onclick="exitLesson()" aria-label="العودة للمسار" style="min-height:40px; padding: 6px 12px;">
+          خروج
+        </button>
+        <div class="progress-track" style="flex:1;">
+          <div class="progress-fill pink" id="lesson-progress-bar" style="width: 0%;"></div>
+        </div>
+        <span id="lesson-counter" style="font-weight:900; font-size:0.85rem; font-variant-numeric: tabular-nums;">1 / 3</span>
+      </div>
+
+      <div id="lesson-stage-header" style="font-weight:800; color: var(--secondary); font-size: 0.9rem;"></div>
+
+      <div id="ambush-notice" class="ambush-banner hidden">
+        <i data-lucide="zap" width="22" height="22"></i>
+        <div>
+          <div>كمين الذاكرة المفاجئ! <bdi dir="ltr">(Memory Ambush)</bdi></div>
+          <div style="font-size:0.82rem; font-weight:600;">سؤال سريع من موضوع سابق لاختبار تذكّرك دون مراجعة مسبقة!</div>
+        </div>
+      </div>
+
+      <div id="remediation-notice" class="remediation-banner hidden">
+        <i data-lucide="refresh-cw" width="20" height="20"></i>
+        <div>سؤال تعزيزي مشابه للتأكد من تثبيت الفكرة قبل المتابعة</div>
+      </div>
+
+      <article class="question-card" id="question-container"></article>
+    </main>
+
+    <!-- View 5: Lesson Summary -->
+    <main id="view-summary" class="main-view hidden">
+      <section class="card ok" style="text-align:center; display:flex; flex-direction:column; align-items:center; gap: var(--space-md);">
+        <div style="width:76px; height:76px; border-radius:var(--rounded-full); background:var(--positive-bg); color:var(--positive); display:flex; align-items:center; justify-content:center;">
+          <i data-lucide="award" width="40" height="40"></i>
+        </div>
+        <h2 style="margin:0; font-size: var(--display-size);" id="summary-title">أحسنت! أتممت المرحلة</h2>
+        <p style="margin:0; color: var(--on-surface-variant);" id="summary-sub"></p>
+        <div class="metrics-grid" style="width:100%;">
+          <div class="metric-tile">
+            <span class="metric-label">نقاط XP المكتسبة</span>
+            <span class="metric-val" style="color:var(--primary);" id="summary-xp">+0</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">نسبة الدقة</span>
+            <span class="metric-val" style="color:var(--positive);" id="summary-acc">100%</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="finishSummaryToPath()" style="width:100%;">
+          العودة إلى مسار التعلم
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" id="bottom-nav" aria-label="التنقل الرئيسي">
+    <button type="button" class="nav-tab active" data-tab="path" onclick="switchTab('path')">
+      <i data-lucide="map" width="20" height="20"></i>
+      <span>خريطة التعلم</span>
+    </button>
+    <button type="button" class="nav-tab" data-tab="review" onclick="switchTab('review')">
+      <i data-lucide="brain" width="20" height="20"></i>
+      <span>المراجعة ونقاط الضعف</span>
+    </button>
+    <button type="button" class="nav-tab" data-tab="dashboard" onclick="switchTab('dashboard')">
+      <i data-lucide="bar-chart-3" width="20" height="20"></i>
+      <span>لوحة الأداء</span>
+    </button>
+  </nav>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. CURRICULUM DATA (5 Chapters, 15 Stages, 8 Question Types + Remediation)
+    // =========================================================================
+    const CHAPTERS = [
+      {
+        id: 'ch1',
+        num: 1,
+        title: `المتجهات والعمليات عليها`,
+        desc: `الكميات القياسية والمتجهة، تحليل المتجهات بالمركبات، والضرب القياسي والاتجاهي.`,
+        stages: [
+          { id: 's1_1', title: `المركبات والتحليل`, topic: `تحليل المتجه إلى مركبتين` },
+          { id: 's1_2', title: `جمع المتجهات`, topic: `محصلة المتجهات بالمركبات` },
+          { id: 's1_3', title: `الضرب القياسي والاتجاهي`, topic: `الضرب النقطي والتقاطعي` }
+        ]
+      },
+      {
+        id: 'ch2',
+        num: 2,
+        title: `قوانين نيوتن والميكانيكا`,
+        desc: `القصور الذاتي والاتزان، مخطط الجسم الحر، الاحتكاك، والحركة على السطح المائل.`,
+        stages: [
+          { id: 's2_1', title: `الأول والاتزان`, topic: `قانون نيوتن الأول والاتزان` },
+          { id: 's2_2', title: `الثاني والاحتكاك`, topic: `القوة والتسارع والاحتكاك` },
+          { id: 's2_3', title: `الثالث والسطح المائل`, topic: `رد الفعل والمستوى المائل` }
+        ]
+      },
+      {
+        id: 'ch3',
+        num: 3,
+        title: `الحركة التوافقية البسيطة`,
+        desc: `قانون هوك، معادلات الإزاحة والسرعة والتسارع، الطاقة، النابض والبندول البسيط.`,
+        stages: [
+          { id: 's3_1', title: `قانون هوك والزمن الدوري`, topic: `أساسيات الحركة الاهتزازية` },
+          { id: 's3_2', title: `معادلات الحركة والطاقة`, topic: `الإزاحة والسرعة والطاقة الميكانيكية` },
+          { id: 's3_3', title: `النابض والبندول البسيط`, topic: `تطبيقات الزمن الدوري` }
+        ]
+      },
+      {
+        id: 'ch4',
+        num: 4,
+        title: `الموجات الصوتية وتأثير دوبلر`,
+        desc: `معادلة الموجة الصوتية، شدة الصوت والديسيبل، وتغير التردد بتأثير دوبلر.`,
+        stages: [
+          { id: 's4_1', title: `طبيعة الصوت وسرعته`, topic: `الطول الموجي والتردد والسرعة` },
+          { id: 's4_2', title: `الشدة ومستوى الصوت`, topic: `شدة الصوت ومقياس الديسيبل` },
+          { id: 's4_3', title: `تأثير دوبلر`, topic: `تغير التردد الظاهري للصوت` }
+        ]
+      },
+      {
+        id: 'ch5',
+        num: 5,
+        title: `الحرارة والاتزان الحراري والتمدد`,
+        desc: `مقاييس درجة الحرارة، التمدد الطولي والحجمي، السعة الحرارية والاتزان الحراري.`,
+        stages: [
+          { id: 's5_1', title: `مقاييس درجة الحرارة`, topic: `التحويل بين سيلسيوس وكلفن وفهرنهايت` },
+          { id: 's5_2', title: `التمدد الحراري`, topic: `التمدد الطولي والسطحي والحجمي` },
+          { id: 's5_3', title: `الاتزان الحراري`, topic: `كمية الحرارة والخلط الحراري` }
+        ]
+      }
+    ];
+
+    const STAGE_ORDER = CHAPTERS.flatMap(ch => ch.stages.map(st => st.id));
+
+    // Question bank covering all 8 question types + diagrams + step-by-step physics problems
+    const QUESTIONS = [
+      // --- CHAPTER 1 ---
+      {
+        id: 'q1_1_1', chapterId: 'ch1', stageId: 's1_1', type: 'mcq', typeLabel: `اختيار من متعدد`,
+        concept: `التمييز بين الكمية القياسية والمتجهة`,
+        prompt: `أيٌّ من الكميات الفيزيائية التالية يُعدّ كمية متجهة تحتاج إلى مقدار واتجاه لتحديدها تماماً؟`,
+        options: [`الكتلة والزمن`, `الإزاحة والقوة`, `درجة الحرارة والشغل`, `المسافة والطاقة`],
+        answerIndex: 1,
+        explanation: `الإزاحة والقوة كميتان متجهتان لأنهما تتطلبان مقداراً واتجاهاً، بينما الكتلة ودرجة الحرارة والمسافة كميات قياسية.`,
+        remedialId: 'rem_q1_1_1'
+      },
+      {
+        id: 'q1_1_2', chapterId: 'ch1', stageId: 's1_1', type: 'diagram', typeLabel: `فهم المخططات والرسومات`,
+        concept: `تحليل المتجه إلى مركبتيه السينية والصادية`,
+        diagram: 'vec_components',
+        prompt: `في مخطط تحليل المتجه $\\vec{A}$ الذي يصنع زاوية $\\theta$ مع المحور الأفقي الموجب، ما العبارة الصحيحة لمركبتيه؟`,
+        options: [
+          `$A_x = A\\cos\\theta$ و $A_y = A\\sin\\theta$`,
+          `$A_x = A\\sin\\theta$ و $A_y = A\\cos\\theta$`,
+          `$A_x = A\\tan\\theta$ و $A_y = A/\\cos\\theta$`,
+          `$A_x = A_y = A\\cos\\theta$`
+        ],
+        answerIndex: 0,
+        explanation: `المركبة المجاورة للزاوية $\\theta$ تأخذ $\\cos\\theta$ وهي $A_x$، والمركبة المقابلة للزاوية تأخذ $\\sin\\theta$ وهي $A_y$.`,
+        remedialId: 'rem_q1_1_2'
+      },
+      {
+        id: 'q1_1_3', chapterId: 'ch1', stageId: 's1_1', type: 'numeric_steps', typeLabel: `مسألة حسابية خطوة بخطوة`,
+        concept: `حساب مركبتي متجه`,
+        givens: [`مقدار المتجه: $A = 10\\text{ N}$`, `الزاوية مع محور $+x$: $\\theta = 37^\\circ$ ($\\cos 37^\\circ = 0.8,\\ \\sin 37^\\circ = 0.6$)`],
+        required: `احسب المركبة الأفقية $A_x$ والمركبة العمودية $A_y$.`,
+        steps: [
+          {
+            prompt: `الخطوة 1: اختر القانون الصحيح لحساب المركبة الأفقية $A_x$:`,
+            mode: 'mcq',
+            options: [`$A_x = A\\cos\\theta$`, `$A_x = A\\sin\\theta$`, `$A_x = A\\tan\\theta$`],
+            answerIndex: 0,
+            hint: `الزاوية مقاسة مع المحور الأفقي $+x$، لذا المركبة الأفقية مجاورة للزاوية.`
+          },
+          {
+            prompt: `الخطوة 2: عوض بالقيم لحساب مقدار $A_x$ بوحدة النيوتن (رقم فقط):`,
+            mode: 'input',
+            expected: 8,
+            tolerance: 0.2,
+            unit: `N`,
+            hint: `$A_x = 10 \\times \\cos 37^\\circ = 10 \\times 0.8 = 8\\text{ N}$.`
+          },
+          {
+            prompt: `الخطوة 3: احسب المركبة العمودية $A_y$ بوحدة النيوتن (رقم فقط):`,
+            mode: 'input',
+            expected: 6,
+            tolerance: 0.2,
+            unit: `N`,
+            hint: `$A_y = 10 \\times \\sin 37^\\circ = 10 \\times 0.6 = 6\\text{ N}$.`
+          }
+        ],
+        explanation: `نحلل المتجه باستخدام $A_x = 10\\cos 37^\\circ = 8\\text{ N}$ و $A_y = 10\\sin 37^\\circ = 6\\text{ N}$.`,
+        remedialId: 'rem_q1_1_2'
+      },
+      {
+        id: 'q1_2_1', chapterId: 'ch1', stageId: 's1_2', type: 'diagram', typeLabel: `فهم المخططات والرسومات`,
+        concept: `جمع المتجهات بقاعدة متوازي الأضلاع`,
+        diagram: 'vec_addition',
+        prompt: `يوضح الرسم جمع متجهين متعامدين $\\vec{A}$ و $\\vec{B}$ للحصول على المحصلة $\\vec{R}$. إذا كان $A = 3\\text{ m}$ و $B = 4\\text{ m}$، فكم يبلغ مقدار المحصلة $R$؟`,
+        options: [`$7\\text{ m}$`, `$5\\text{ m}$`, `$1\\text{ m}$`, `$12\\text{ m}$`],
+        answerIndex: 1,
+        explanation: `بما أن المتجهين متعامدان فإن $R = \\sqrt{A^2 + B^2} = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5\\text{ m}$.`,
+        remedialId: 'rem_q1_2_1'
+      },
+      {
+        id: 'q1_2_2', chapterId: 'ch1', stageId: 's1_2', type: 'tf', typeLabel: `صح أو خطأ`,
+        concept: `أكبر وأصغر محصلة لمتجهين`,
+        prompt: `تكون محصلة متجهين $\\vec{A}$ و $\\vec{B}$ في قيمتها العظمى عندما يكونان متعامدين ($\\theta = 90^\\circ$).`,
+        options: [`صح`, `خطأ`],
+        answerIndex: 1,
+        explanation: `خطأ؛ تكون المحصلة في قيمتها العظمى ($A + B$) عندما يكون المتجهان في نفس الاتجاه ($\\theta = 0^\\circ$)، وفي قيمتها الصغرى ($|A - B|$) عندما يكونان متعاكسين ($\\theta = 180^\\circ$).`,
+        remedialId: 'rem_q1_2_2'
+      },
+      {
+        id: 'q1_2_3', chapterId: 'ch1', stageId: 's1_2', type: 'fill', typeLabel: `أكمل الفراغ`,
+        concept: `اتجاه المحصلة عبر ظل الزاوية`,
+        prompt: `إذا كانت محصلة متجهين ذات مركبتين $R_x$ و $R_y$، فإن زاوية المحصلة $\\theta$ تُعطى بالعلاقة $\\tan\\theta = \\underline{\\hspace{2.5cm}}$.`,
+        accepted: [`ry/rx`, `r_y/r_x`, `ry / rx`, `r_y / r_x`],
+        placeholder: `مثال: Ry/Rx`,
+        explanation: `تُحدد زاوية المحصلة مع المحور السيني الموجب من العلاقة $\\tan\\theta = \\frac{R_y}{R_x}$.`,
+        remedialId: 'rem_q1_2_1'
+      },
+      {
+        id: 'q1_3_1', chapterId: 'ch1', stageId: 's1_3', type: 'law', typeLabel: `قوانين ومعادلات`,
+        concept: `قانون الضرب القياسي والضرب الاتجاهي`,
+        prompt: `أيٌّ من المعادلات التالية تمثّل الضرب القياسي (النقطي) لمتجهين $\\vec{A} \\cdot \\vec{B}$؟`,
+        options: [
+          `$AB\\sin\\theta$ (كمية متجهة)`,
+          `$AB\\cos\\theta$ (كمية قياسية)`,
+          `$AB\\tan\\theta$ (كمية قياسية)`,
+          `$\\sqrt{A^2 + B^2}$`
+        ],
+        answerIndex: 1,
+        explanation: `الضرب القياسي ينتج كمية قياسية تُعطى بالعلاقة $\\vec{A}\\cdot\\vec{B} = AB\\cos\\theta$، بينما مقدار الضرب الاتجاهي هو $AB\\sin\\theta$.`,
+        remedialId: 'rem_q1_3_1'
+      },
+      {
+        id: 'q1_3_2', chapterId: 'ch1', stageId: 's1_3', type: 'explain', typeLabel: `تفسير وتعليل`,
+        concept: `انعدام الضرب القياسي عند التعامد`,
+        prompt: `لماذا ينعدم الضرب القياسي $\\vec{A}\\cdot\\vec{B} = 0$ عندما يكون المتجهان غير الصفريين متعامدين؟`,
+        options: [
+          `لأن $\\sin 90^\\circ = 0$`,
+          `لأن $\\cos 90^\\circ = 0$ فلا توجد مركبة لأحدهما باتجاه الآخر`,
+          `لأن مقدار المتجهين يتساوى عند التعامد`,
+          `لأن الضرب القياسي يكون أعظمياً عند $90^\\circ$`
+        ],
+        answerIndex: 1,
+        explanation: `الضرب القياسي يقيس مقدار إسقاط أحد المتجهين على الآخر، وعند $\\theta = 90^\\circ$ يكون $\\cos 90^\\circ = 0$ فينعدم الناتج.`,
+        remedialId: 'rem_q1_3_1'
+      },
+      {
+        id: 'q1_3_3', chapterId: 'ch1', stageId: 's1_3', type: 'link', typeLabel: `ربط بين الأفكار`,
+        concept: `ربط الشغل بالضرب القياسي`,
+        prompt: `في الميكانيكا، يرتبط الشغل $W = \\vec{F}\\cdot\\vec{d}$ بمفهوم الضرب القياسي. إذا أثّرت قوة عمودية دائماً على اتجاه الحركة ($\\theta = 90^\\circ$)، فماذا يحدث للشغل؟`,
+        options: [
+          `يكون الشغل أعظمياً موجباً`,
+          `يكون الشغل مساوياً للصفر`,
+          `يكون الشغل سالباً دائماً`,
+          `يتضاعف الشغل مع الزمن`
+        ],
+        answerIndex: 1,
+        explanation: `لأن $W = Fd\\cos 90^\\circ = 0$؛ القوة العمودية على الإزاحة (مثل القوة العمودية $N$) لا تبذل شغلاً.`,
+        remedialId: 'rem_q1_3_2'
+      },
+
+      // --- CHAPTER 2 ---
+      {
+        id: 'q2_1_1', chapterId: 'ch2', stageId: 's2_1', type: 'mcq', typeLabel: `اختيار من متعدد`,
+        concept: `مفهوم القصور الذاتي`,
+        prompt: `يُقاس القصور الذاتي للجسم (ممانعته لتغيير حالته الحركية) بشكل مباشر بـ:`,
+        options: [`سرعته الابتدائية`, `كتلته $m$`, `مساحة سطحه`, `الضغط المؤثر عليه`],
+        answerIndex: 1,
+        explanation: `الكتلة هي مقياس القصور الذاتي؛ فكلما زادت كتلة الجسم زادت ممانعته لتغيير حالته الحركية.`,
+        remedialId: 'rem_q2_1_1'
+      },
+      {
+        id: 'q2_1_2', chapterId: 'ch2', stageId: 's2_1', type: 'tf', typeLabel: `صح أو خطأ`,
+        concept: `الاتزان السكوني والديناميكي`,
+        prompt: `إذا كانت محصلة القوى المؤثرة في جسم صفراً ($\\sum \\vec{F} = 0$)، فهذا يعني حتماً أن الجسم ساكن لا يتحرك.`,
+        options: [`صح`, `خطأ`],
+        answerIndex: 1,
+        explanation: `خطأ؛ انعدام محصلة القوى يعني أن التسارع $\\vec{a} = 0$، وقد يكون الجسم ساكناً أو متحركاً بسرعة ثابتة في خط مستقيم (اتزان ديناميكي).`,
+        remedialId: 'rem_q2_1_2'
+      },
+      {
+        id: 'q2_1_3', chapterId: 'ch2', stageId: 's2_1', type: 'link', typeLabel: `ربط بين الأفكار`,
+        concept: `ربط الاتزان بمركبات المتجهات`,
+        prompt: `لتحقق الاتزان الانتقالي لجسم تؤثر فيه عدة قوى مستوية، ما الشرط اللازم على مركبات القوى؟`,
+        options: [
+          `أن تكون $\\sum F_x = 0$ فقط`,
+          `أن تكون $\\sum F_x = 0$ و $\\sum F_y = 0$ معاً`,
+          `أن تكون جميع القوى متساوية في المقدار`,
+          `أن يكون الضرب القياسي للقوى موجباً`
+        ],
+        answerIndex: 1,
+        explanation: `لكي تنعدم المحصلة المتجهة $\\sum \\vec{F} = 0$ يجب أن تنعدم محصلة المركبات الأفقية والعمودية معاً.`,
+        remedialId: 'rem_q2_1_2'
+      },
+      {
+        id: 'q2_2_1', chapterId: 'ch2', stageId: 's2_2', type: 'law', typeLabel: `قوانين ومعادلات`,
+        concept: `قانون نيوتن الثاني وقوة الاحتكاك الحركي`,
+        prompt: `تُعطى قوة الاحتكاك الحركي $f_k$ بين جسم وسطح خشن بالعلاقة:`,
+        options: [`$f_k = \\mu_k N$`, `$f_k = \\mu_k / N$`, `$f_k = m a$`, `$f_k = \\mu_k g$`],
+        answerIndex: 0,
+        explanation: `قوة الاحتكاك الحركي تتناسب طردياً مع القوة العمودية $N$ عبر معامل الاحتكاك الحركي $\\mu_k$: $f_k = \\mu_k N$.`,
+        remedialId: 'rem_q2_2_1'
+      },
+      {
+        id: 'q2_2_2', chapterId: 'ch2', stageId: 's2_2', type: 'numeric_steps', typeLabel: `مسألة حسابية خطوة بخطوة`,
+        concept: `تطبيق قانون نيوتن الثاني مع الاحتكاك`,
+        givens: [`كتلة الجسم: $m = 5\\text{ kg}$`, `قوة شد أفقية: $F = 30\\text{ N}$`, `معامل الاحتكاك الحركي: $\\mu_k = 0.2$`, `تسارع الجاذبية: $g = 10\\text{ m/s}^2$`],
+        required: `احسب تسارع الجسم $a$ على السطح الأفقي.`,
+        steps: [
+          {
+            prompt: `الخطوة 1: على سطح أفقي دون قوى رأسية إضافية، كم تبلغ القوة العمودية $N = mg$ (بوحدة N)؟`,
+            mode: 'input',
+            expected: 50,
+            tolerance: 0.5,
+            unit: `N`,
+            hint: `$N = m g = 5 \\times 10 = 50\\text{ N}$.`
+          },
+          {
+            prompt: `الخطوة 2: احسب قوة الاحتكاك الحركي $f_k = \\mu_k N$ (بوحدة N):`,
+            mode: 'input',
+            expected: 10,
+            tolerance: 0.2,
+            unit: `N`,
+            hint: `$f_k = 0.2 \\times 50 = 10\\text{ N}$.`
+          },
+          {
+            prompt: `الخطوة 3: طبق قانون نيوتن الثاني $a = \\frac{F - f_k}{m}$ واحسب التسارع $a$ بوحدة $\\text{m/s}^2$:`,
+            mode: 'input',
+            expected: 4,
+            tolerance: 0.1,
+            unit: `m/s^2`,
+            hint: `$\\sum F_x = 30 - 10 = 20\\text{ N}$، إذن $a = \\frac{20}{5} = 4\\text{ m/s}^2$.`
+          }
+        ],
+        explanation: `نحسب $N = 50\\text{ N}$ ثم $f_k = 0.2 \\times 50 = 10\\text{ N}$، فتكون المحصلة $20\\text{ N}$ والتسارع $a = 20 / 5 = 4\\text{ m/s}^2$.`,
+        remedialId: 'rem_q2_2_1'
+      },
+      {
+        id: 'q2_2_3', chapterId: 'ch2', stageId: 's2_2', type: 'fill', typeLabel: `أكمل الفراغ`,
+        concept: `وحدة النيوتن الأساسية`,
+        prompt: `وحدة القوة (النيوتن $\\text{N}$) تكافئ بالوحدات الأساسية في النظام الدولي $\\text{kg}\\cdot\\text{m}/\\underline{\\hspace{1.8cm}}$.`,
+        accepted: [`s^2`, `s2`, `ث^2`, `s²`],
+        placeholder: `مثال: s^2`,
+        explanation: `من القانون $F = ma$ فإن وحدة القوة هي $\\text{kg}\\cdot\\text{m/s}^2$.`,
+        remedialId: 'rem_q2_2_1'
+      },
+      {
+        id: 'q2_3_1', chapterId: 'ch2', stageId: 's2_3', type: 'diagram', typeLabel: `فهم المخططات والرسومات`,
+        concept: `مخطط الجسم الحر على سطح مائل`,
+        diagram: 'inclined_plane',
+        prompt: `في مخطط الجسم الحر على سطح مائل أملس يميل بزاوية $\\theta$، ما المركبة المسؤولة عن انزلاق الكتلة إلى أسفل السطح؟`,
+        options: [`$mg\\cos\\theta$`, `$mg\\sin\\theta$`, `$N\\sin\\theta$`, `$mg\\tan\\theta$`],
+        answerIndex: 1,
+        explanation: `تتحلل قوة الوزن $mg$ إلى مركبة موازية للسطح المائل تسبب الانزلاق وهي $mg\\sin\\theta$، ومركبة عمودية توازن القوة العمودية وهي $mg\\cos\\theta$.`,
+        remedialId: 'rem_q2_3_1'
+      },
+      {
+        id: 'q2_3_2', chapterId: 'ch2', stageId: 's2_3', type: 'explain', typeLabel: `تفسير وتعليل`,
+        concept: `عدم إلغاء قوتي الفعل ورد الفعل لبعضهما`,
+        prompt: `في قانون نيوتن الثالث $\\vec{F}_{AB} = -\\vec{F}_{BA}$، القوتان متساويتان في المقدار ومتعاكستان في الاتجاه؛ فلماذا لا تلغيان بعضهما؟`,
+        options: [
+          `لأنهما تؤثران في جسمين مختلفين وليس في جسم واحد`,
+          `لأن الزمن بينهما كبير جداً`,
+          `لأن إحداهما دائماً أكبر عند الحركة`,
+          `لأنهما متعامدتان`
+        ],
+        answerIndex: 0,
+        explanation: `لا تُجمع القوى إلا إذا أثرت في الجسم نفسه؛ قوة الفعل تؤثر في الجسم الثاني ورد الفعل يؤثر في الجسم الأول.`,
+        remedialId: 'rem_q2_3_2'
+      },
+
+      // --- CHAPTER 3 ---
+      {
+        id: 'q3_1_1', chapterId: 'ch3', stageId: 's3_1', type: 'law', typeLabel: `قوانين ومعادلات`,
+        concept: `قانون هوك لقوة الإرجاع`,
+        prompt: `في قانون هوك $F = -kx$، ماذا تعني الإشارة السالبة؟`,
+        options: [
+          `أن ثابت النابض $k$ مقدار سالب دائماً`,
+          `أن قوة الإرجاع دائماً في عكس اتجاه الإزاحة $x$ نحو موضع الاتزان`,
+          `أن الطاقة الكامنة تتناقص عند الشد`,
+          `أن الزمن الدوري يتناسب عكسياً مع السعة`
+        ],
+        answerIndex: 1,
+        explanation: `الإشارة السالبة تدل على أن قوة النابض هي قوة إرجاع تعيد الجسم دائماً نحو موضع الاتزان عكس اتجاه الإزاحة.`,
+        remedialId: 'rem_q3_1_1'
+      },
+      {
+        id: 'q3_1_2', chapterId: 'ch3', stageId: 's3_1', type: 'mcq', typeLabel: `اختيار من متعدد`,
+        concept: `العلاقة بين التردد والزمن الدوري والتردد الزاوي`,
+        prompt: `جسم يهتز بتردد $f = 5\\text{ Hz}$. كم يبلغ زمنه الدوري $T$ وتردده الزاوي $\\omega$؟`,
+        options: [
+          `$T = 0.2\\text{ s}$ و $\\omega = 10\\pi\\text{ rad/s}$`,
+          `$T = 5\\text{ s}$ و $\\omega = 2\\pi\\text{ rad/s}$`,
+          `$T = 0.2\\text{ s}$ و $\\omega = 5\\pi\\text{ rad/s}$`,
+          `$T = 2\\text{ s}$ و $\\omega = 10\\text{ rad/s}$`
+        ],
+        answerIndex: 0,
+        explanation: `$T = \\frac{1}{f} = \\frac{1}{5} = 0.2\\text{ s}$، والتردد الزاوي $\\omega = 2\\pi f = 2\\pi(5) = 10\\pi\\text{ rad/s}$.`,
+        remedialId: 'rem_q3_1_2'
+      },
+      {
+        id: 'q3_2_1', chapterId: 'ch3', stageId: 's3_2', type: 'diagram', typeLabel: `فهم المخططات والرسومات`,
+        concept: `قراءة منحنى الإزاحة والزمن في الحركة التوافقية`,
+        diagram: 'shm_wave',
+        prompt: `يُظهر المخطط البياني $x(t)$ حركة توافقية بسيطة بسعة $A = 0.2\\text{ m}$ وزمن دوري $T = 2\\text{ s}$. أين تكون سرعة الجسم في قيمتها العظمى $v_{\\max}$؟`,
+        options: [
+          `عند أقصى إزاحة $x = +A$ و $x = -A$`,
+          `عند المرور بموضع الاتزان $x = 0$`,
+          `عند $t = T$ فقط`,
+          `تكون السرعة ثابتة في جميع النقاط`
+        ],
+        answerIndex: 1,
+        explanation: `عند موضع الاتزان $x = 0$ تتحول كامل الطاقة الميكانيكية إلى طاقة حركية فتبلغ السرعة قيمتها العظمى $v_{\\max} = \\omega A$ وينعدم التسارع.`,
+        remedialId: 'rem_q3_2_1'
+      },
+      {
+        id: 'q3_2_2', chapterId: 'ch3', stageId: 's3_2', type: 'numeric_steps', typeLabel: `مسألة حسابية خطوة بخطوة`,
+        concept: `الطاقة الميكانيكية والسرعة العظمى في النابض`,
+        givens: [`ثابت النابض: $k = 200\\text{ N/m}$`, `الكتلة: $m = 0.5\\text{ kg}$`, `سعة الاهتزاز: $A = 0.1\\text{ m}$`],
+        required: `احسب الطاقة الميكانيكية الكلية $E$ والسرعة العظمى $v_{\\max}$.`,
+        steps: [
+          {
+            prompt: `الخطوة 1: احسب الطاقة الكلية $E = \\frac{1}{2}kA^2$ بوحدة الجول (رقم فقط):`,
+            mode: 'input',
+            expected: 1,
+            tolerance: 0.05,
+            unit: `J`,
+            hint: `$E = 0.5 \\times 200 \\times (0.1)^2 = 100 \\times 0.01 = 1\\text{ J}$.`
+          },
+          {
+            prompt: `الخطوة 2: احسب التردد الزاوي $\\omega = \\sqrt{\\frac{k}{m}}$ بوحدة $\\text{rad/s}$:`,
+            mode: 'input',
+            expected: 20,
+            tolerance: 0.5,
+            unit: `rad/s`,
+            hint: `$\\omega = \\sqrt{\\frac{200}{0.5}} = \\sqrt{400} = 20\\text{ rad/s}$.`
+          },
+          {
+            prompt: `الخطوة 3: احسب السرعة العظمى $v_{\\max} = \\omega A$ بوحدة $\\text{m/s}$:`,
+            mode: 'input',
+            expected: 2,
+            tolerance: 0.1,
+            unit: `m/s`,
+            hint: `$v_{\\max} = 20 \\times 0.1 = 2\\text{ m/s}$.`
+          }
+        ],
+        explanation: `$E = \\frac{1}{2}(200)(0.1)^2 = 1\\text{ J}$، و $\\omega = \\sqrt{200/0.5} = 20\\text{ rad/s}$، ومنها $v_{\\max} = 20 \\times 0.1 = 2\\text{ m/s}$.`,
+        remedialId: 'rem_q3_2_1'
+      },
+      {
+        id: 'q3_2_3', chapterId: 'ch3', stageId: 's3_2', type: 'tf', typeLabel: `صح أو خطأ`,
+        concept: `علاقة التسارع بالإزاحة`,
+        prompt: `في الحركة التوافقية البسيطة، يتناسب التسارع طردياً مع الإزاحة ويعاكسها في الاتجاه: $a = -\\omega^2 x$.`,
+        options: [`صح`, `خطأ`],
+        answerIndex: 0,
+        explanation: `صحيح؛ هذه هي السمة المميزة للحركة التوافقية البسيطة، حيث يكون التسارع أعظمياً عند الأطراف ومنعدماً عند $x = 0$.`,
+        remedialId: 'rem_q3_2_2'
+      },
+      {
+        id: 'q3_3_1', chapterId: 'ch3', stageId: 's3_3', type: 'diagram', typeLabel: `فهم المخططات والرسومات`,
+        concept: `الزمن الدوري للبندول البسيط`,
+        diagram: 'pendulum',
+        prompt: `في البندول البسيط الموضح طول خيطه $L$ وكتلة ثقله $m$، إذا ضاعفنا الكتلة إلى $2m$ مع بقاء الطول $L$ ثابتاً، فماذا يحدث للزمن الدوري $T = 2\\pi\\sqrt{L/g}$؟`,
+        options: [`يتضاعف إلى $2T$`, `يقل إلى النصف`, `يبقى ثابتاً لا يتغير`, `يزداد بمقدار $\\sqrt{2}$`],
+        answerIndex: 2,
+        explanation: `الزمن الدوري للبندول البسيط $T = 2\\pi\\sqrt{\\frac{L}{g}}$ لا يعتمد على الكتلة $m$ ولا على السعة الصغيرة، بل يعتمد على $L$ و $g$ فقط.`,
+        remedialId: 'rem_q3_3_1'
+      },
+      {
+        id: 'q3_3_2', chapterId: 'ch3', stageId: 's3_3', type: 'explain', typeLabel: `تفسير وتعليل`,
+        concept: `تأثير الجاذبية على ساعة البندول`,
+        prompt: `إذا نُقلت ساعة بندول من الأرض إلى القمر (حيث جاذبية القمر $\\approx \\frac{1}{6} g$)، فماذا يحدث لزمنها الدوري؟`,
+        options: [
+          `يزداد الزمن الدوري فتؤخر الساعة`,
+          `ينقص الزمن الدوري فتقدم الساعة`,
+          `لا يتغير الزمن الدوري`,
+          `يتوقف البندول فوراً عن الحركة`
+        ],
+        answerIndex: 0,
+        explanation: `لأن $T \\propto \\frac{1}{\\sqrt{g}}$، فنقصان $g$ على القمر يؤدي إلى زيادة الزمن الدوري فتدق الساعة أبطأ (تتأخر).`,
+        remedialId: 'rem_q3_3_1'
+      },
+
+      // --- CHAPTER 4 ---
+      {
+        id: 'q4_1_1', chapterId: 'ch4', stageId: 's4_1', type: 'mcq', typeLabel: `اختيار من متعدد`,
+        concept: `نوع الموجات الصوتية`,
+        prompt: `تُصنف الموجات الصوتية في الهواء على أنها موجات:`,
+        options: [
+          `مستعرضة كهرومغناطيسية`,
+          `طولية ميكانيكية تتكون من تضاغطات وتخلخلات`,
+          `طولية تنتشر في الفراغ`,
+          `مستعرضة لا تحتاج إلى وسط مادي`
+        ],
+        answerIndex: 1,
+        explanation: `الصوت موجة ميكانيكية طولية تهتز فيها جزيئات الوسط موازية لاتجاه الانتشار مكونةً تضاغطات وتخلخلات، ولا ينتشر في الفراغ.`,
+        remedialId: 'rem_q4_1_1'
+      },
+      {
+        id: 'q4_1_2', chapterId: 'ch4', stageId: 's4_1', type: 'fill', typeLabel: `أكمل الفراغ`,
+        concept: `معادلة سرعة الموجة`,
+        prompt: `تربط المعادلة الأساسية للموجة بين السرعة $v$ والتردد $f$ والطول الموجي $\\lambda$ بالعلاقة $v = \\underline{\\hspace{2cm}}$.`,
+        accepted: [`λf`, `fλ`, `lambda*f`, `f*lambda`, `λ*f`],
+        placeholder: `اكتب: λf`,
+        explanation: `تُعطى سرعة انتشار الموجة في أي وسط بالعلاقة $v = \\lambda f$.`,
+        remedialId: 'rem_q4_1_2'
+      },
+      {
+        id: 'q4_1_3', chapterId: 'ch4', stageId: 's4_1', type: 'link', typeLabel: `ربط بين الأفكار`,
+        concept: `سرعة الصوت وعلاقتها بدرجة الحرارة والوسط`,
+        prompt: `تزداد سرعة الصوت في الهواء عند ارتفاع درجة الحرارة، وتكون أسرع في الجوامد مقارنة بالغازات لأن:`,
+        options: [
+          `مرونة الوسط وصلابته أكبر في الجوامد وتزداد طاقة الجزيئات بالحرارة`,
+          `الطول الموجي ينعدم في الغازات`,
+          `التردد يزداد تلقائياً في الجوامد`,
+          `كثافة الغازات أكبر من الجوامد`
+        ],
+        answerIndex: 0,
+        explanation: `تعتمد سرعة الموجة الميكانيكية على معامل المرونة للوسط وكثافته، وفي الغازات تزداد سرعة الصوت بزيادة درجة الحرارة المطلقة $v \\propto \\sqrt{T_K}$.`,
+        remedialId: 'rem_q4_1_1'
+      },
+      {
+        id: 'q4_2_1', chapterId: 'ch4', stageId: 's4_2', type: 'law', typeLabel: `قوانين ومعادلات`,
+        concept: `مستوى شدة الصوت بالديسيبل`,
+        prompt: `يُحسب مستوى شدة الصوت $\\beta$ بوحدة الديسيبل $(\\text{dB})$ من العلاقة:`,
+        options: [
+          `$\\beta = 10\\log_{10}\\left(\\frac{I}{I_0}\\right)$`,
+          `$\\beta = \\frac{I}{I_0}$`,
+          `$\\beta = 10\\ln(I\\cdot I_0)$`,
+          `$\\beta = 4\\pi r^2 I$`
+        ],
+        answerIndex: 0,
+        explanation: `يُعرّف مستوى الشدة باللوغاريتم العشري لنسبة الشدة إلى عتبة السمع $I_0 = 10^{-12}\\text{ W/m}^2$: $\\beta = 10\\log_{10}(I/I_0)$.`,
+        remedialId: 'rem_q4_2_1'
+      },
+      {
+        id: 'q4_2_2', chapterId: 'ch4', stageId: 's4_2', type: 'numeric_steps', typeLabel: `مسألة حسابية خطوة بخطوة`,
+        concept: `حساب مستوى شدة الصوت وقانون التربيع العكسي`,
+        givens: [`شدة الصوت عند نقطة: $I = 10^{-8}\\text{ W/m}^2$`, `عتبة السمع القياسية: $I_0 = 10^{-12}\\text{ W/m}^2$`],
+        required: `احسب مستوى شدة الصوت $\\beta$ بوحدة $\\text{dB}$.`,
+        steps: [
+          {
+            prompt: `الخطوة 1: احسب النسبة $\\frac{I}{I_0} = \\frac{10^{-8}}{10^{-12}}$ واكتب الأس الصحيح لقوة العشرة ($10^n$ ما قيمة $n$؟):`,
+            mode: 'input',
+            expected: 4,
+            tolerance: 0.01,
+            unit: `(أس 10)`,
+            hint: `$\\frac{10^{-8}}{10^{-12}} = 10^{-8 - (-12)} = 10^4$.`
+          },
+          {
+            prompt: `الخطوة 2: ما قيمة $\\log_{10}(10^4)$؟`,
+            mode: 'input',
+            expected: 4,
+            tolerance: 0.01,
+            unit: ``,
+            hint: `$\\log_{10}(10^4) = 4$.`
+          },
+          {
+            prompt: `الخطوة 3: احسب مستوى شدة الصوت $\\beta = 10\\log_{10}(I/I_0)$ بوحدة $\\text{dB}$:`,
+            mode: 'input',
+            expected: 40,
+            tolerance: 0.1,
+            unit: `dB`,
+            hint: `$\\beta = 10 \\times 4 = 40\\text{ dB}$.`
+          }
+        ],
+        explanation: `نسبة الشدة تساوي $10^4$، ولوغاريتمها $4$، فيكون مستوى الشدة $\\beta = 10 \\times 4 = 40\\text{ dB}$.`,
+        remedialId: 'rem_q4_2_1'
+      },
+      {
+        id: 'q4_3_1', chapterId: 'ch4', stageId: 's4_3', type: 'diagram', typeLabel: `فهم المخططات والرسومات`,
+        concept: `تفسير جبهات الموجة في تأثير دوبلر`,
+        diagram: 'doppler',
+        prompt: `يُظهر الرسم مصدراً صوتياً يتحرك نحو اليمين باتجاه المراقب $(A)$ ومبتعداً عن المراقب $(B)$. ماذا يلاحظ المراقب $(A)$؟`,
+        options: [
+          `تتباعد جبهات الموجة ويسمع تردداً أقل`,
+          `تتقارب جبهات الموجة (يقل الطول الموجي) ويسمع تردداً أعلى`,
+          `لا يتغير الطول الموجي أمام المصدر`,
+          `تزداد سرعة الصوت في الهواء أمام المصدر`
+        ],
+        answerIndex: 1,
+        explanation: `عند اقتراب المصدر تتكدس جبهات الموجة أمامه فيقل الطول الموجي الظاهري $\\lambda'$ ويزداد التردد المسموع $f' > f$.`,
+        remedialId: 'rem_q4_3_1'
+      },
+      {
+        id: 'q4_3_2', chapterId: 'ch4', stageId: 's4_3', type: 'numeric_steps', typeLabel: `مسألة حسابية خطوة بخطوة`,
+        concept: `تطبيق معادلة تأثير دوبلر`,
+        givens: [`تردد صفارة سيارة الإسعاف: $f = 600\\text{ Hz}$`, `سرعة السيارة المقتربة من مراقب ساكن: $v_s = 40\\text{ m/s}$`, `سرعة الصوت في الهواء: $v = 340\\text{ m/s}$`, `سرعة المراقب: $v_o = 0$`],
+        required: `احسب التردد الذي يسمعه المراقب الساكن $f'$.`,
+        steps: [
+          {
+            prompt: `الخطوة 1: عند اقتراب المصدر من مراقب ساكن، أي صيغة من معادلة دوبلر نستخدم؟`,
+            mode: 'mcq',
+            options: [`$f' = f \\frac{v}{v - v_s}$`, `$f' = f \\frac{v}{v + v_s}$`, `$f' = f \\frac{v - v_s}{v}$`],
+            answerIndex: 0,
+            hint: `الاقتراب يزيد التردد، لذا نضع علامة طرح في المقام $(v - v_s)$ لتصغير المقام وزيادة $f'$.`
+          },
+          {
+            prompt: `الخطوة 2: احسب قيمة المقام $(v - v_s)$ بوحدة $\\text{m/s}$:`,
+            mode: 'input',
+            expected: 300,
+            tolerance: 1,
+            unit: `m/s`,
+            hint: `$340 - 40 = 300\\text{ m/s}$.`
+          },
+          {
+            prompt: `الخطوة 3: احسب التردد المسموع $f' = 600 \\times \\frac{340}{300}$ بوحدة $\\text{Hz}$:`,
+            mode: 'input',
+            expected: 680,
+            tolerance: 1,
+            unit: `Hz`,
+            hint: `$f' = 2 \\times 340 = 680\\text{ Hz}$.`
+          }
+        ],
+        explanation: `باستخدام معادلة دوبلر لاقتراب المصدر: $f' = 600 \\times \\frac{340}{340 - 40} = 680\\text{ Hz}$.`,
+        remedialId: 'rem_q4_3_1'
+      },
+
+      // --- CHAPTER 5 ---
+      {
+        id: 'q5_1_1', chapterId: 'ch5', stageId: 's5_1', type: 'mcq', typeLabel: `اختيار من متعدد`,
+        concept: `التحويل بين مقياس سيلسيوس وكلفن`,
+        prompt: `إذا كانت درجة حرارة عينة في المختبر $27^\\circ\\text{C}$، فكم تساوي على مقياس كلفن المطلَق؟`,
+        options: [`$246.15\\text{ K}$`, `$300.15\\text{ K}$`, `$80.6\\text{ K}$`, `$273.15\\text{ K}$`],
+        answerIndex: 1,
+        explanation: `التحويل من سيلسيوس إلى كلفن يتم بالعلاقة $T_K = T_C + 273.15 = 27 + 273.15 = 300.15\\text{ K}$.`,
+        remedialId: 'rem_q5_1_1'
+      },
+      {
+        id: 'q5_1_2', chapterId: 'ch5', stageId: 's5_1', type: 'tf', typeLabel: `صح أو خطأ`,
+        concept: `التغير في درجة الحرارة على سيلسيوس وكلفن`,
+        prompt: `مقدار التغير في درجة الحرارة $\\Delta T$ على مقياس سيلسيوس يساوي تماماً مقدار التغير $\\Delta T$ على مقياس كلفن.`,
+        options: [`صح`, `خطأ`],
+        answerIndex: 0,
+        explanation: `صحيح؛ لأن طول الدرجة متساوٍ في المقياسين ($1^\\circ\\text{C} = 1\\text{ K}$ في الفروق)، لذا $\\Delta T_C = \\Delta T_K$.`,
+        remedialId: 'rem_q5_1_2'
+      },
+      {
+        id: 'q5_1_3', chapterId: 'ch5', stageId: 's5_1', type: 'explain', typeLabel: `تفسير وتعليل`,
+        concept: `القانون الصفري للترموديناميك والاتزان الحراري`,
+        prompt: `ما المقصود بالاتزان الحراري بين جسمين متلامسين حرارياً؟`,
+        options: [
+          `تساوي كتلتيهما`,
+          `توقف انتقال الحرارة الصافي بينهما وتساوي درجتي حرارتيهما`,
+          `تساوي سعتيهما الحراريتين النوعيتين`,
+          `وصولهما إلى درجة الصفر المطلق`
+        ],
+        answerIndex: 1,
+        explanation: `عند الاتزان الحراري تتساوى درجة حرارة الجسمين فينعدم صافي التدفق الحراري بينهما.`,
+        remedialId: 'rem_q5_1_2'
+      },
+      {
+        id: 'q5_2_1', chapterId: 'ch5', stageId: 's5_2', type: 'diagram', typeLabel: `فهم المخططات والرسومات`,
+        concept: `التمدد الطولي لقضيب معدني`,
+        diagram: 'thermal_expansion',
+        prompt: `يوضح الرسم قضيباً معدنياً طوله الأصلي $L_0$ يتمدد بمقدار $\\Delta L$ عند رفع حرارته بمقدار $\\Delta T$. ما القانون الصحيح لهذا التمدد؟`,
+        options: [
+          `$\\Delta L = \\alpha L_0 \\Delta T$`,
+          `$\\Delta L = \\frac{\\alpha}{L_0 \\Delta T}$`,
+          `$\\Delta L = 3\\alpha L_0 \\Delta T$`,
+          `$\\Delta L = L_0 + \\Delta T$`
+        ],
+        answerIndex: 0,
+        explanation: `يتناسب التمدد الطولي طردياً مع الطول الأصلي والتغير في درجة الحرارة عبر معامل التمدد الطولي $\\alpha$: $\\Delta L = \\alpha L_0 \\Delta T$.`,
+        remedialId: 'rem_q5_2_1'
+      },
+      {
+        id: 'q5_2_2', chapterId: 'ch5', stageId: 's5_2', type: 'fill', typeLabel: `أكمل الفراغ`,
+        concept: `العلاقة بين معامل التمدد الحجمي والطولي`,
+        prompt: `في المواد الصلبة المتجانسة، يرتبط معامل التمدد الحجمي $\\beta$ بمعامل التمدد الطولي $\\alpha$ بالعلاقة $\\beta = \\underline{\\hspace{1.5cm}}\\alpha$.`,
+        accepted: [`3`, `٣`],
+        placeholder: `اكتب الرقم فقط`,
+        explanation: `بما أن التمدد يحدث في الأبعاد الثلاثة، فإن معامل التمدد الحجمي $\\beta = 3\\alpha$ ومعامل التمدد السطحي $\\gamma = 2\\alpha$.`,
+        remedialId: 'rem_q5_2_2'
+      },
+      {
+        id: 'q5_3_1', chapterId: 'ch5', stageId: 's5_3', type: 'diagram', typeLabel: `فهم المخططات والرسومات`,
+        concept: `منحنى التسخين والحرارة الكامنة`,
+        diagram: 'heating_curve',
+        prompt: `في منحنى التسخين $(T - Q)$ الموضح، لماذا تبقى درجة الحرارة ثابتة في الأجزاء الأفقية رغم استمرار تزويد المادة بالحرارة؟`,
+        options: [
+          `لأن الحرارة تُستهلَك في تغيير طور المادة (الحرارة الكامنة) لا في رفع درجة الحرارة`,
+          `لأن السعة الحرارية تصبح صفراً`,
+          `لأن المادة تتوقف عن امتصاص الطاقة`,
+          `بسبب تبرد الجو المحيط فجأة`
+        ],
+        answerIndex: 0,
+        explanation: `أثناء الانصهار أو الغليان تُستخدم الطاقة الحرارية لكسر الروابط بين الجزيئات (تغيير الطور: $Q = mL$) دون زيادة متوسط الطاقة الحركية.`,
+        remedialId: 'rem_q5_3_1'
+      },
+      {
+        id: 'q5_3_2', chapterId: 'ch5', stageId: 's5_3', type: 'numeric_steps', typeLabel: `مسألة حسابية خطوة بخطوة`,
+        concept: `كمية الحرارة اللازمة لتسخين الماء`,
+        givens: [`كتلة الماء: $m = 2\\text{ kg}$`, `الحرارة النوعية للماء: $c = 4180\\text{ J/(kg}\\cdot\\text{K)}$`, `درجة الحرارة الابتدائية: $T_i = 20^\\circ\\text{C}$`, `درجة الحرارة النهائية: $T_f = 70^\\circ\\text{C}$`],
+        required: `احسب كمية الحرارة المكتسبة $Q$ بوحدة الكيلوجول $(\\text{kJ})$.`,
+        steps: [
+          {
+            prompt: `الخطوة 1: احسب التغير في درجة الحرارة $\\Delta T = T_f - T_i$ بوحدة $\\text{K}$ أو $^\\circ\\text{C}$:`,
+            mode: 'input',
+            expected: 50,
+            tolerance: 0.1,
+            unit: `K`,
+            hint: `$\\Delta T = 70 - 20 = 50\\text{ K}$.`
+          },
+          {
+            prompt: `الخطوة 2: اختر القانون الصحيح لحساب كمية الحرارة دون تغير في الطور:`,
+            mode: 'mcq',
+            options: [`$Q = m c \\Delta T$`, `$Q = m L_f$`, `$Q = \\alpha L_0 \\Delta T$`],
+            answerIndex: 0,
+            hint: `عند تغير درجة الحرارة داخل الطور السائل نستخدم $Q = mc\\Delta T$.`
+          },
+          {
+            prompt: `الخطوة 3: احسب $Q = 2 \\times 4180 \\times 50$ بوحدة الكيلوجول $\\text{kJ}$ (اقسم الناتج بالجول على 1000):`,
+            mode: 'input',
+            expected: 418,
+            tolerance: 1,
+            unit: `kJ`,
+            hint: `$Q = 2 \\times 4180 \\times 50 = 418000\\text{ J} = 418\\text{ kJ}$.`
+          }
+        ],
+        explanation: `$\\Delta T = 50\\text{ K}$، وبالتعويض في $Q = mc\\Delta T = 2 \\times 4180 \\times 50 = 418000\\text{ J} = 418\\text{ kJ}$.`,
+        remedialId: 'rem_q5_3_1'
+      },
+      {
+        id: 'q5_3_3', chapterId: 'ch5', stageId: 's5_3', type: 'link', typeLabel: `ربط بين الأفكار`,
+        concept: `ربط التمدد الحراري بسرعة الصوت والاتزان`,
+        prompt: `عند خلط ماء ساخن بماء بارد داخل مسعر معزول حرارياً، ما المعادلة التي تعبّر عن حفظ الطاقة عند الاتزان الحراري؟`,
+        options: [
+          `$Q_{\\text{مكتسبة}} + Q_{\\text{مفقودة}} = 0$`,
+          `$Q_{\\text{مكتسبة}} = 2 Q_{\\text{مفقودة}}$`,
+          `$\\Delta T_{\\text{سخن}} = \\Delta T_{\\text{بارد}}$ دائماً`,
+          `$m_1 = m_2$ دائماً`
+        ],
+        answerIndex: 0,
+        explanation: `في نظام معزول حرارياً، مجموع كميات الحرارة المتبادلة يساوي صفراً: $\\sum Q = 0$، أي أن الحرارة المفقودة تساوي المكتسبة مقداراً وتعاكسها إشارةً.`,
+        remedialId: 'rem_q5_3_1'
+      }
+    ];
+
+    // Similar remediation questions triggered immediately when a student answers incorrectly
+    const REMEDIAL_BANK = {
+      rem_q1_1_1: {
+        id: 'rem_q1_1_1', type: 'mcq', typeLabel: `سؤال تعزيزي — المتجهات`,
+        prompt: `للتأكد من فهمك: أيٌّ مما يلي يُعدّ كمية قياسية (تُحدد بالمقدار فقط دون اتجاه)؟`,
+        options: [`التسارع`, `السرعة المتجهة`, `الطاقة الحركية`, `القوة`],
+        answerIndex: 2,
+        explanation: `الطاقة الحركية كمية قياسية ليس لها اتجاه، أما القوة والتسارع والسرعة المتجهة فكميات متجهة.`
+      },
+      rem_q1_1_2: {
+        id: 'rem_q1_1_2', type: 'mcq', typeLabel: `سؤال تعزيزي — تحليل المتجهات`,
+        prompt: `إذا كان متجه مقداره $20\\text{ N}$ ويصنع زاوية $60^\\circ$ مع محور $+x$ ($\\cos 60^\\circ = 0.5$)، فكم تبلغ مركبته الأفقية $A_x$؟`,
+        options: [`$10\\text{ N}$`, `$20\\text{ N}$`, `$40\\text{ N}$`, `$0\\text{ N}$`],
+        answerIndex: 0,
+        explanation: `$A_x = A\\cos\\theta = 20 \\times 0.5 = 10\\text{ N}$.`
+      },
+      rem_q1_2_1: {
+        id: 'rem_q1_2_1', type: 'mcq', typeLabel: `سؤال تعزيزي — محصلة متجهين`,
+        prompt: `متجهان متعامدان مقدارهما $6\\text{ N}$ و $8\\text{ N}$. كم مقدار محصلتهما $R = \\sqrt{R_x^2 + R_y^2}$؟`,
+        options: [`$14\\text{ N}$`, `$10\\text{ N}$`, `$2\\text{ N}$`, `$48\\text{ N}$`],
+        answerIndex: 1,
+        explanation: `$R = \\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10\\text{ N}$.`
+      },
+      rem_q1_2_2: {
+        id: 'rem_q1_2_2', type: 'tf', typeLabel: `سؤال تعزيزي — المحصلة`,
+        prompt: `تكون محصلة متجهين أصغر ما يمكن عندما تكون الزاوية بينهما $180^\\circ$ (متعاكسين في الاتجاه).`,
+        options: [`صح`, `خطأ`],
+        answerIndex: 0,
+        explanation: `صحيح؛ عند $\\theta = 180^\\circ$ نطرح المقدارين: $R_{\\min} = |A - B|$.`
+      },
+      rem_q1_3_1: {
+        id: 'rem_q1_3_1', type: 'mcq', typeLabel: `سؤال تعزيزي — الضرب القياسي`,
+        prompt: `إذا كان $\\vec{A}\\cdot\\vec{B} = AB$ (أعظم قيمة موجبة)، فكم الزاوية $\\theta$ بين المتجهين؟`,
+        options: [`$0^\\circ$`, `$90^\\circ$`, `$180^\\circ$`, `$45^\\circ$`],
+        answerIndex: 0,
+        explanation: `عند $\\theta = 0^\\circ$ يكون $\\cos 0^\\circ = 1$، فيكون الضرب القياسي أعظمياً ومساوياً لـ $AB$.`
+      },
+      rem_q1_3_2: {
+        id: 'rem_q1_3_2', type: 'mcq', typeLabel: `سؤال تعزيزي — الضرب الاتجاهي`,
+        prompt: `متى ينعدم الضرب الاتجاهي $|\\vec{A}\\times\\vec{B}| = AB\\sin\\theta$ لمتجهين غير صفريين؟`,
+        options: [`عندما يكونان متوازيين ($\\theta = 0^\\circ$ أو $180^\\circ$)`, `عندما يكونان متعامدين ($\\theta = 90^\\circ$)`],
+        answerIndex: 0,
+        explanation: `لأن $\\sin 0^\\circ = \\sin 180^\\circ = 0$ ينعدم الضرب الاتجاهي عند التوازي.`
+      },
+      rem_q2_1_1: {
+        id: 'rem_q2_1_1', type: 'mcq', typeLabel: `سؤال تعزيزي — القصور الذاتي`,
+        prompt: `أيٌّ من الجسمين يمتلك قصوراً ذاتياً أكبر: سيارة كتلتها $1200\\text{ kg}$ أم دراجة كتلتها $15\\text{ kg}$؟`,
+        options: [`السيارة لأن كتلتها أكبر`, `الدراجة لأنها أخف`],
+        answerIndex: 0,
+        explanation: `القصور الذاتي يتناسب طردياً مع الكتلة، لذا السيارة ذات الكتلة الأكبر لها قصور ذاتي أكبر.`
+      },
+      rem_q2_1_2: {
+        id: 'rem_q2_1_2', type: 'tf', typeLabel: `سؤال تعزيزي — الاتزان`,
+        prompt: `يمكن لجسم متحرك بسرعة ثابتة قدرها $10\\text{ m/s}$ في خط مستقيم أن يكون في حالة اتزان ميكانيكي ($\\sum \\vec{F} = 0$).`,
+        options: [`صح`, `خطأ`],
+        answerIndex: 0,
+        explanation: `صحيح؛ السرعة الثابتة تعني أن التسارع صفر، وبالتالي محصلة القوى صفر.`
+      },
+      rem_q2_2_1: {
+        id: 'rem_q2_2_1', type: 'mcq', typeLabel: `سؤال تعزيزي — قانون نيوتن الثاني`,
+        prompt: `أثرت محصلة قوى مقدارها $24\\text{ N}$ في جسم كتلته $6\\text{ kg}$. كم تسارعه $a = F_{\\text{net}}/m$؟`,
+        options: [`$4\\text{ m/s}^2$`, `$144\\text{ m/s}^2$`, `$0.25\\text{ m/s}^2$`, `$18\\text{ m/s}^2$`],
+        answerIndex: 0,
+        explanation: `$a = \\frac{24}{6} = 4\\text{ m/s}^2$.`
+      },
+      rem_q2_3_1: {
+        id: 'rem_q2_3_1', type: 'mcq', typeLabel: `سؤال تعزيزي — السطح المائل`,
+        prompt: `على سطح مائل أملس، ما مقدار القوة العمودية $N$ المؤثرة على كتلة $m$؟`,
+        options: [`$mg\\cos\\theta$`, `$mg\\sin\\theta$`, `$mg$`, `$0$`],
+        answerIndex: 0,
+        explanation: `القوة العمودية توازن مركبة الوزن العمودية على السطح المائل، أي $N = mg\\cos\\theta$.`
+      },
+      rem_q2_3_2: {
+        id: 'rem_q2_3_2', type: 'tf', typeLabel: `سؤال تعزيزي — قانون نيوتن الثالث`,
+        prompt: `تنشأ قوتا الفعل ورد الفعل في اللحظة نفسها وتؤثران على جسمين مختلفين.`,
+        options: [`صح`, `خطأ`],
+        answerIndex: 0,
+        explanation: `صحيح؛ وهذه خاصية أساسية في قانون نيوتن الثالث.`
+      },
+      rem_q3_1_1: {
+        id: 'rem_q3_1_1', type: 'mcq', typeLabel: `سؤال تعزيزي — قانون هوك`,
+        prompt: `نابض ثابته $k = 100\\text{ N/m}$ استطال بمقدار $x = 0.05\\text{ m}$. ما مقدار قوة الإرجاع $|F| = kx$؟`,
+        options: [`$5\\text{ N}$`, `$2000\\text{ N}$`, `$50\\text{ N}$`, `$0.5\\text{ N}$`],
+        answerIndex: 0,
+        explanation: `$|F| = 100 \\times 0.05 = 5\\text{ N}$.`
+      },
+      rem_q3_1_2: {
+        id: 'rem_q3_1_2', type: 'mcq', typeLabel: `سؤال تعزيزي — الزمن الدوري`,
+        prompt: `إذا كان الزمن الدوري لاهتزازة $T = 0.5\\text{ s}$، فكم يبلغ ترددها $f = 1/T$؟`,
+        options: [`$2\\text{ Hz}$`, `$0.5\\text{ Hz}$`, `$5\\text{ Hz}$`, `$1\\text{ Hz}$`],
+        answerIndex: 0,
+        explanation: `$f = \\frac{1}{0.5} = 2\\text{ Hz}$.`
+      },
+      rem_q3_2_1: {
+        id: 'rem_q3_2_1', type: 'mcq', typeLabel: `سؤال تعزيزي — الحركة التوافقية`,
+        prompt: `أين يكون تسارع الجسم في الحركة التوافقية البسيطة مساوياً للصفر؟`,
+        options: [`عند موضع الاتزان $x = 0$`, `عند أقصى إزاحة $x = \\pm A$`],
+        answerIndex: 0,
+        explanation: `لأن $a = -\\omega^2 x$، ينعدم التسارع عندما تنعدم الإزاحة عند موضع الاتزان $x = 0$.`
+      },
+      rem_q3_2_2: {
+        id: 'rem_q3_2_2', type: 'tf', typeLabel: `سؤال تعزيزي — الطاقة في SHM`,
+        prompt: `في غياب الاحتكاك، تبقى الطاقة الميكانيكية الكلية في الحركة التوافقية البسيطة ثابتة وتساوي $\\frac{1}{2}kA^2$.`,
+        options: [`صح`, `خطأ`],
+        answerIndex: 0,
+        explanation: `صحيح؛ تتبادل الطاقة بين حركية وكامنة مع بقاء مجموعهما ثابتاً.`
+      },
+      rem_q3_3_1: {
+        id: 'rem_q3_3_1', type: 'mcq', typeLabel: `سؤال تعزيزي — البندول البسيط`,
+        prompt: `إذا زاد طول خيط البندول البسيط $L$ إلى أربعة أمثاله ($4L$)، ماذا يحدث للزمن الدوري $T = 2\\pi\\sqrt{L/g}$؟`,
+        options: [`يتضاعف إلى $2T$`, `يزداد 4 مرات`, `يبقى ثابتاً`, `يقل للنصف`],
+        answerIndex: 0,
+        explanation: `بما أن $T \\propto \\sqrt{L}$ فإن مضاعفة الطول 4 مرات تضاعف الزمن الدوري $\\sqrt{4} = 2$ مرة.`
+      },
+      rem_q4_1_1: {
+        id: 'rem_q4_1_1', type: 'tf', typeLabel: `سؤال تعزيزي — الصوت`,
+        prompt: `لا تستطيع الموجات الصوتية الانتقال عبر الفراغ لأنها موجات ميكانيكية تحتاج إلى وسط مادي.`,
+        options: [`صح`, `خطأ`],
+        answerIndex: 0,
+        explanation: `صحيح؛ تتطلب الموجة الصوتية وسطاً مادياً (صلباً أو سائلاً أو غازياً) لنقل التضاغطات والتخلخلات.`
+      },
+      rem_q4_1_2: {
+        id: 'rem_q4_1_2', type: 'mcq', typeLabel: `سؤال تعزيزي — معادلة الموجة`,
+        prompt: `موجة صوتية سرعتها $340\\text{ m/s}$ وترددها $170\\text{ Hz}$. كم طولها الموجي $\\lambda = v/f$؟`,
+        options: [`$2\\text{ m}$`, `$0.5\\text{ m}$`, `$510\\text{ m}$`, `$170\\text{ m}$`],
+        answerIndex: 0,
+        explanation: `$\\lambda = \\frac{340}{170} = 2\\text{ m}$.`
+      },
+      rem_q4_2_1: {
+        id: 'rem_q4_2_1', type: 'mcq', typeLabel: `سؤال تعزيزي — الديسيبل`,
+        prompt: `إذا تضاعفت شدة الصوت $10$ مرات، فبكم ديسيبل يزداد مستوى الشدة $\\beta$؟`,
+        options: [`يزداد بمقدار $10\\text{ dB}$`, `يزداد بمقدار $100\\text{ dB}$`, `يزداد بمقدار $1\\text{ dB}$`],
+        answerIndex: 0,
+        explanation: `لأن $\\Delta \\beta = 10\\log_{10}(10) = 10 \\times 1 = 10\\text{ dB}$.`
+      },
+      rem_q4_3_1: {
+        id: 'rem_q4_3_1', type: 'mcq', typeLabel: `سؤال تعزيزي — تأثير دوبلر`,
+        prompt: `عندما يبتعد مصدر الصوت عن مراقب ساكن، فإن التردد الذي يسمعه المراقب يكون:`,
+        options: [`أقل من التردد الأصلي للمصدر`, `أكبر من التردد الأصلي للمصدر`, `مساوياً للصفر`],
+        answerIndex: 0,
+        explanation: `الابتعاد يباعد جبهات الموجة فيزيد الطول الموجي الظاهري ويقل التردد المسموع.`
+      },
+      rem_q5_1_1: {
+        id: 'rem_q5_1_1', type: 'mcq', typeLabel: `سؤال تعزيزي — مقياس كلفن`,
+        prompt: `درجة تجمد الماء ($0^\\circ\\text{C}$) تقابل على مقياس كلفن تقريباً:`,
+        options: [`$273.15\\text{ K}$`, `$0\\text{ K}$`, `$100\\text{ K}$`, `$-273.15\\text{ K}$`],
+        answerIndex: 0,
+        explanation: `$T_K = 0 + 273.15 = 273.15\\text{ K}$.`
+      },
+      rem_q5_1_2: {
+        id: 'rem_q5_1_2', type: 'tf', typeLabel: `سؤال تعزيزي — الاتزان الحراري`,
+        prompt: `تنتقل الحرارة تلقائياً من الجسم الأعلى درجة حرارة إلى الجسم الأقل درجة حرارة حتى يتحقق الاتزان الحراري.`,
+        options: [`صح`, `خطأ`],
+        answerIndex: 0,
+        explanation: `صحيح؛ يتوقف الانتقال الصافي عندما تتساوى درجتا الحرارة.`
+      },
+      rem_q5_2_1: {
+        id: 'rem_q5_2_1', type: 'mcq', typeLabel: `سؤال تعزيزي — التمدد الطولي`,
+        prompt: `إذا رفعنا درجة حرارة سلك معدني بمقدار $\\Delta T$ فإن مقدار استطالته $\\Delta L$ يعتمد طردياً على:`,
+        options: [`طوله الأصلي $L_0$ ومعامل تمدده $\\alpha$ و $\\Delta T$`, `مربع كتلته فقط`],
+        answerIndex: 0,
+        explanation: `العلاقة هي $\\Delta L = \\alpha L_0 \\Delta T$.`
+      },
+      rem_q5_2_2: {
+        id: 'rem_q5_2_2', type: 'mcq', typeLabel: `سؤال تعزيزي — التمدد السطحي والحجمي`,
+        prompt: `إذا كان معامل التمدد الطولي لمادة $\\alpha = 1.2 \\times 10^{-5}\\ ^\\circ\\text{C}^{-1}$، فكم يساوي معامل تمددها الحجمي $\\beta = 3\\alpha$؟`,
+        options: [`$3.6 \\times 10^{-5}\\ ^\\circ\\text{C}^{-1}$`, `$2.4 \\times 10^{-5}\\ ^\\circ\\text{C}^{-1}$`, `$0.4 \\times 10^{-5}\\ ^\\circ\\text{C}^{-1}$`],
+        answerIndex: 0,
+        explanation: `$\\beta = 3 \\times 1.2 \\times 10^{-5} = 3.6 \\times 10^{-5}\\ ^\\circ\\text{C}^{-1}$.`
+      },
+      rem_q5_3_1: {
+        id: 'rem_q5_3_1', type: 'mcq', typeLabel: `سؤال تعزيزي — كمية الحرارة`,
+        prompt: `في علاقة الحرارة النوعية $Q = mc\\Delta T$، كلما كانت الحرارة النوعية $c$ للمادة أكبر فإن تسخينها بمقدار معين يتطلب:`,
+        options: [`طاقة حرارية أكبر`, `طاقة حرارية أقل`],
+        answerIndex: 0,
+        explanation: `لأن $Q$ يتناسب طردياً مع $c$ عند ثبوت الكتلة والتغير الحراري.`
+      }
+    };
+
+    const BADGES = [
+      { id: 'b_first', title: `الخطوة الأولى`, desc: `إكمال أول مرحلة بنجاح`, icon: `star` },
+      { id: 'b_streak5', title: `شعلة التركيز`, desc: `تحقيق سلسلة 5 إجابات صحيحة متتالية`, icon: `flame` },
+      { id: 'b_ambush', title: `صياد الكمائن`, desc: `اجتياز سؤال تحدي الذاكرة المفاجئ`, icon: `zap` },
+      { id: 'b_ch1', title: `سيد المتجهات`, desc: `إتمام الفصل الأول كاملاً`, icon: `compass` },
+      { id: 'b_daily', title: `بطل التحدي اليومي`, desc: `إتمام التحدي اليومي الشامل`, icon: `calendar-check` },
+      { id: 'b_master', title: `عبقري الفيزياء`, desc: `بلوغ المستوى 4 أو إكمال 10 مراحل`, icon: `crown` }
+    ];
+
+    // =========================================================================
+    // 2. PHYSICS SVG DIAGRAM FACTORY
+    // =========================================================================
+    function renderPhysicsDiagram(type) {
+      if (type === 'vec_components') {
+        return {
+          caption: `مخطط تحليل المتجه A إلى مركبتين متعامدتين`,
+          svg: `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="تحليل المتجه">
+            <defs>
+              <marker id="arrPink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2207f"/>
+              </marker>
+              <marker id="arrSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0096cc"/>
+              </marker>
+              <marker id="arrGrape" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c52aa"/>
+              </marker>
+            </defs>
+            <line x1="40" y1="165" x2="290" y2="165" stroke="#907898" stroke-width="2"/>
+            <line x1="55" y1="180" x2="55" y2="20" stroke="#907898" stroke-width="2"/>
+            <line x1="235" y1="165" x2="235" y2="55" stroke="#c8b8d0" stroke-width="2" stroke-dasharray="5,5"/>
+            <line x1="55" y1="55" x2="235" y2="55" stroke="#c8b8d0" stroke-width="2" stroke-dasharray="5,5"/>
+            <line x1="55" y1="165" x2="235" y2="55" stroke="#c2207f" stroke-width="4" marker-end="url(#arrPink)"/>
+            <line x1="55" y1="165" x2="232" y2="165" stroke="#0096cc" stroke-width="3.5" marker-end="url(#arrSky)"/>
+            <line x1="55" y1="165" x2="55" y2="58" stroke="#7c52aa" stroke-width="3.5" marker-end="url(#arrGrape)"/>
+            <path d="M 105 165 A 50 50 0 0 0 96 140" fill="none" stroke="#d96a00" stroke-width="2.5"/>
+            <text x="115" y="152" fill="#d96a00" font-size="14" font-weight="800" font-family="JetBrains Mono, monospace">θ</text>
+            <text x="140" y="96" fill="#c2207f" font-size="15" font-weight="800" font-family="JetBrains Mono, monospace">A</text>
+            <text x="140" y="186" fill="#0096cc" font-size="14" font-weight="800" font-family="JetBrains Mono, monospace">Ax = A cos θ</text>
+            <text x="12" y="110" fill="#7c52aa" font-size="14" font-weight="800" font-family="JetBrains Mono, monospace">Ay</text>
+            <text x="275" y="182" fill="#604868" font-size="13" font-weight="700">+x</text>
+            <text x="64" y="28" fill="#604868" font-size="13" font-weight="700">+y</text>
+          </svg>`
+        };
+      }
+      if (type === 'vec_addition') {
+        return {
+          caption: `جمع متجهين متعامدين للحصول على المحصلة R`,
+          svg: `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="جمع المتجهات">
+            <defs>
+              <marker id="v1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0096cc"/></marker>
+              <marker id="v2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7c52aa"/></marker>
+              <marker id="vr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#c2207f"/></marker>
+            </defs>
+            <rect x="65" y="45" width="180" height="110" fill="#f8eef8" stroke="#dcc8e0" stroke-dasharray="5,5" stroke-width="2"/>
+            <line x1="65" y1="155" x2="242" y2="155" stroke="#0096cc" stroke-width="4" marker-end="url(#v1)"/>
+            <line x1="245" y1="155" x2="245" y2="48" stroke="#7c52aa" stroke-width="4" marker-end="url(#v2)"/>
+            <line x1="65" y1="155" x2="242" y2="48" stroke="#c2207f" stroke-width="4" marker-end="url(#vr)"/>
+            <rect x="230" y="140" width="15" height="15" fill="none" stroke="#604868" stroke-width="2"/>
+            <text x="145" y="176" fill="#0096cc" font-size="14" font-weight="800" font-family="JetBrains Mono, monospace">A = 3 m</text>
+            <text x="254" y="106" fill="#7c52aa" font-size="14" font-weight="800" font-family="JetBrains Mono, monospace">B = 4 m</text>
+            <text x="125" y="92" fill="#c2207f" font-size="15" font-weight="800" font-family="JetBrains Mono, monospace">R = ?</text>
+          </svg>`
+        };
+      }
+      if (type === 'inclined_plane') {
+        return {
+          caption: `مخطط الجسم الحر (FBD) على سطح مائل بزاوية θ`,
+          svg: `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="السطح المائل">
+            <defs>
+              <marker id="fn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0096cc"/></marker>
+              <marker id="fw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#c2207f"/></marker>
+              <marker id="fs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d96a00"/></marker>
+            </defs>
+            <polygon points="35,170 285,170 285,55" fill="#f2e8f2" stroke="#907898" stroke-width="2.5"/>
+            <g transform="translate(170,108) rotate(-24.7)">
+              <rect x="-24" y="-32" width="48" height="32" rx="6" fill="#ffffff" stroke="#2e1a28" stroke-width="2.5"/>
+              <text x="-8" y="-11" fill="#2e1a28" font-size="13" font-weight="800">m</text>
+              <line x1="0" y1="-16" x2="0" y2="-75" stroke="#0096cc" stroke-width="3.5" marker-end="url(#fn)"/>
+              <line x1="0" y1="-16" x2="-65" y2="-16" stroke="#d96a00" stroke-width="3.5" marker-end="url(#fs)"/>
+            </g>
+            <line x1="163" y1="94" x2="163" y2="178" stroke="#c2207f" stroke-width="3.5" marker-end="url(#fw)"/>
+            <text x="142" y="34" fill="#0096cc" font-size="14" font-weight="800" font-family="JetBrains Mono, monospace">N</text>
+            <text x="64" y="106" fill="#d96a00" font-size="13" font-weight="800" font-family="JetBrains Mono, monospace">mg sin θ</text>
+            <text x="172" y="182" fill="#c2207f" font-size="14" font-weight="800" font-family="JetBrains Mono, monospace">mg</text>
+            <text x="62" y="164" fill="#2e1a28" font-size="14" font-weight="800" font-family="JetBrains Mono, monospace">θ</text>
+          </svg>`
+        };
+      }
+      if (type === 'shm_wave') {
+        return {
+          caption: `منحنى الإزاحة مع الزمن x(t) في الحركة التوافقية البسيطة`,
+          svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="منحنى الحركة التوافقية">
+            <line x1="30" y1="90" x2="300" y2="90" stroke="#907898" stroke-width="2"/>
+            <line x1="40" y1="20" x2="40" y2="160" stroke="#907898" stroke-width="2"/>
+            <line x1="40" y1="35" x2="295" y2="35" stroke="#dcc8e0" stroke-dasharray="4,4"/>
+            <line x1="40" y1="145" x2="295" y2="145" stroke="#dcc8e0" stroke-dasharray="4,4"/>
+            <path d="M 40 35 C 70 35, 75 145, 105 145 C 135 145, 140 35, 170 35 C 200 35, 205 145, 235 145 C 265 145, 270 35, 295 35" fill="none" stroke="#c2207f" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="72" cy="90" r="6" fill="#15803d"/>
+            <circle cx="138" cy="90" r="6" fill="#15803d"/>
+            <text x="10" y="40" fill="#7c52aa" font-size="12" font-weight="800" font-family="JetBrains Mono, monospace">+A</text>
+            <text x="10" y="148" fill="#7c52aa" font-size="12" font-weight="800" font-family="JetBrains Mono, monospace">-A</text>
+            <text x="165" y="25" fill="#0096cc" font-size="12" font-weight="800" font-family="JetBrains Mono, monospace">T</text>
+            <text x="292" y="106" fill="#604868" font-size="12" font-weight="800">t</text>
+            <text x="60" y="112" fill="#15803d" font-size="11" font-weight="800">x=0</text>
+          </svg>`
+        };
+      }
+      if (type === 'pendulum') {
+        return {
+          caption: `البندول البسيط (طول الخيط L وكتلة الثقل m)`,
+          svg: `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="البندول البسيط">
+            <line x1="70" y1="20" x2="250" y2="20" stroke="#2e1a28" stroke-width="5" stroke-linecap="round"/>
+            <line x1="160" y1="20" x2="160" y2="165" stroke="#c8b8d0" stroke-width="2" stroke-dasharray="5,5"/>
+            <line x1="160" y1="20" x2="225" y2="140" stroke="#7c52aa" stroke-width="3.5"/>
+            <circle cx="225" cy="140" r="16" fill="#c2207f" stroke="#ffffff" stroke-width="3"/>
+            <text x="220" y="144" fill="#ffffff" font-size="12" font-weight="800">m</text>
+            <path d="M 160 65 A 45 45 0 0 0 182 60" fill="none" stroke="#d96a00" stroke-width="2.5"/>
+            <text x="172" y="80" fill="#d96a00" font-size="13" font-weight="800" font-family="JetBrains Mono, monospace">θ</text>
+            <text x="200" y="78" fill="#7c52aa" font-size="15" font-weight="800" font-family="JetBrains Mono, monospace">L</text>
+            <text x="148" y="182" fill="#604868" font-size="11" font-weight="700">موضع الاتزان</text>
+          </svg>`
+        };
+      }
+      if (type === 'doppler') {
+        return {
+          caption: `جبهات الموجة لمصدر متحرك نحو المراقب A`,
+          svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="تأثير دوبلر">
+            <circle cx="140" cy="90" r="70" fill="none" stroke="#0096cc" stroke-width="2"/>
+            <circle cx="160" cy="90" r="52" fill="none" stroke="#0096cc" stroke-width="2.2"/>
+            <circle cx="180" cy="90" r="34" fill="none" stroke="#0096cc" stroke-width="2.5"/>
+            <circle cx="200" cy="90" r="16" fill="none" stroke="#0096cc" stroke-width="2.8"/>
+            <circle cx="205" cy="90" r="7" fill="#c2207f"/>
+            <line x1="212" y1="90" x2="245" y2="90" stroke="#c2207f" stroke-width="3"/>
+            <polygon points="245,84 256,90 245,96" fill="#c2207f"/>
+            <circle cx="285" cy="90" r="14" fill="#15803d"/>
+            <text x="280" y="95" fill="#ffffff" font-size="13" font-weight="900">A</text>
+            <circle cx="35" cy="90" r="14" fill="#7c52aa"/>
+            <text x="30" y="95" fill="#ffffff" font-size="13" font-weight="900">B</text>
+            <text x="220" y="78" fill="#c2207f" font-size="12" font-weight="800" font-family="JetBrains Mono, monospace">vs</text>
+          </svg>`
+        };
+      }
+      if (type === 'thermal_expansion') {
+        return {
+          caption: `تمدد قضيب طولي من L0 إلى L0 + ΔL`,
+          svg: `<svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="التمدد الطولي">
+            <rect x="40" y="32" width="180" height="24" rx="6" fill="#0096cc"/>
+            <text x="122" y="49" fill="#ffffff" font-size="13" font-weight="800" font-family="JetBrains Mono, monospace">L0</text>
+            <rect x="40" y="82" width="180" height="24" rx="6" fill="#7c52aa"/>
+            <rect x="220" y="82" width="52" height="24" rx="6" fill="#d96a00"/>
+            <text x="122" y="99" fill="#ffffff" font-size="13" font-weight="800" font-family="JetBrains Mono, monospace">L0</text>
+            <text x="234" y="99" fill="#ffffff" font-size="12" font-weight="800" font-family="JetBrains Mono, monospace">+ΔL</text>
+            <line x1="220" y1="26" x2="220" y2="115" stroke="#907898" stroke-dasharray="4,4" stroke-width="2"/>
+            <text x="40" y="132" fill="#604868" font-size="12" font-weight="700">عند رفع درجة الحرارة بمقدار ΔT</text>
+          </svg>`
+        };
+      }
+      if (type === 'heating_curve') {
+        return {
+          caption: `منحنى التسخين (درجة الحرارة T مقابل الحرارة المضافة Q)`,
+          svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="منحنى التسخين">
+            <line x1="42" y1="150" x2="295" y2="150" stroke="#907898" stroke-width="2"/>
+            <line x1="42" y1="20" x2="42" y2="150" stroke="#907898" stroke-width="2"/>
+            <polyline points="42,140 85,105 140,105 205,52 268,52 292,28" fill="none" stroke="#c2207f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="92" y="96" fill="#0096cc" font-size="11" font-weight="800">انصهار (T ثابت)</text>
+            <text x="215" y="43" fill="#0096cc" font-size="11" font-weight="800">غليان (T ثابت)</text>
+            <text x="20" y="28" fill="#2e1a28" font-size="12" font-weight="800">T</text>
+            <text x="285" y="168" fill="#2e1a28" font-size="12" font-weight="800">Q</text>
+          </svg>`
+        };
+      }
+      return null;
+    }
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT + SPACED REPETITION + PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    const DEFAULT_STATE = {
+      xp: 0,
+      streak: 0,
+      bestStreak: 0,
+      unlockedIndex: 0,
+      completedStages: [],
+      stageScores: {},     // { stageId: bestAccuracy }
+      totalAnswered: 0,
+      correctCount: 0,
+      wrongCount: 0,
+      ambushPassed: 0,
+      dailyCompletedDate: '',
+      weakPoints: [],      // [{ qId, concept, chapterId, wrongCount, lastMissed }]
+      srsMap: {},          // { qId: { interval, dueStep, reps, lapses } }
+      stepCounter: 0,      // monotonic study question counter for SRS scheduling
+      earnedBadges: [],
+      historyLog: []       // [{ label, xp, acc, date }]
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let activeSession = null;
+    let currentTab = 'path';
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Silent guard for sandbox previews
+      }
+    }
+
+    async function loadAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), saved);
+          }
+        }
+      } catch (e) {
+        // Fallback to clean default state
+      }
+    }
+
+    function computeLevel(xp) {
+      return Math.floor(xp / 100) + 1;
+    }
+
+    function getDueQuestions() {
+      return QUESTIONS.filter(q => {
+        const rec = appState.srsMap[q.id];
+        if (!rec) return false;
+        return rec.dueStep <= appState.stepCounter;
+      });
+    }
+
+    function updateSRS(qId, isCorrect) {
+      appState.stepCounter += 1;
+      const cur = appState.srsMap[qId] || { interval: 1, dueStep: 0, reps: 0, lapses: 0 };
+      if (isCorrect) {
+        cur.reps += 1;
+        cur.interval = cur.reps === 1 ? 3 : Math.min(18, Math.round(cur.interval * 2));
+        cur.dueStep = appState.stepCounter + cur.interval;
+        // If answered right twice consecutively, resolve from weakPoints
+        if (cur.reps >= 2) {
+          appState.weakPoints = appState.weakPoints.filter(w => w.qId !== qId);
+        }
+      } else {
+        cur.reps = 0;
+        cur.lapses += 1;
+        cur.interval = 1;
+        cur.dueStep = appState.stepCounter + 1; // Comes back very soon!
+        const q = QUESTIONS.find(item => item.id === qId);
+        if (q) {
+          const existing = appState.weakPoints.find(w => w.qId === qId);
+          if (existing) {
+            existing.wrongCount += 1;
+            existing.lastMissed = new Date().toLocaleDateString('ar-EG');
+          } else {
+            appState.weakPoints.unshift({
+              qId: q.id,
+              concept: q.concept,
+              chapterId: q.chapterId,
+              wrongCount: 1,
+              lastMissed: new Date().toLocaleDateString('ar-EG')
+            });
+          }
+        }
+      }
+      appState.srsMap[qId] = cur;
+    }
+
+    function checkAndAwardBadges() {
+      const award = (id) => {
+        if (!appState.earnedBadges.includes(id)) appState.earnedBadges.push(id);
+      };
+      if (appState.completedStages.length >= 1) award('b_first');
+      if (appState.streak >= 5 || appState.bestStreak >= 5) award('b_streak5');
+      if (appState.ambushPassed >= 1) award('b_ambush');
+      if (['s1_1', 's1_2', 's1_3'].every(s => appState.completedStages.includes(s))) award('b_ch1');
+      if (appState.dailyCompletedDate === new Date().toISOString().slice(0, 10)) award('b_daily');
+      if (computeLevel(appState.xp) >= 4 || appState.completedStages.length >= 10) award('b_master');
+    }
+
+    // =========================================================================
+    // 4. RENDERING VIEWS (HUD, PATH, REVIEW, DASHBOARD)
+    // =========================================================================
+    function renderMathIn(el) {
+      if (!el || typeof renderMathInElement !== 'function') return;
+      try {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      } catch (e) {}
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderHUD() {
+      const streakEl = document.getElementById('hud-streak');
+      const xpEl = document.getElementById('hud-xp');
+      const lvlEl = document.getElementById('hud-level');
+      const pctEl = document.getElementById('hud-progress-pct');
+      const barEl = document.getElementById('hud-progress-bar');
+      const dueEl = document.getElementById('hud-due-count');
+
+      const pct = Math.round((appState.completedStages.length / STAGE_ORDER.length) * 100);
+      if (streakEl) streakEl.textContent = appState.streak;
+      if (xpEl) xpEl.textContent = appState.xp;
+      if (lvlEl) lvlEl.textContent = computeLevel(appState.xp);
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (dueEl) dueEl.textContent = getDueQuestions().length;
+    }
+
+    function renderLearningPath() {
+      const container = document.getElementById('learning-path-container');
+      if (!container) return;
+
+      const today = new Date().toISOString().slice(0, 10);
+      const dailyTxt = document.getElementById('daily-status-text');
+      if (dailyTxt) {
+        dailyTxt.textContent = appState.dailyCompletedDate === today
+          ? `مكتمل اليوم! يمكنك التدرب مجدداً`
+          : `5 أسئلة من كامل المنهاج (+40 XP)`;
+      }
+      const srsTxt = document.getElementById('srs-status-text');
+      const dueCount = getDueQuestions().length;
+      if (srsTxt) {
+        srsTxt.textContent = dueCount > 0
+          ? `${dueCount} سؤالاً مستحقاً للمراجعة الآن`
+          : `لا توجد أسئلة متأخرة حالياً — جرّب المراجعة الشاملة`;
+      }
+
+      let html = '';
+      CHAPTERS.forEach(ch => {
+        const chCompleted = ch.stages.filter(st => appState.completedStages.includes(st.id)).length;
+        const chPct = Math.round((chCompleted / ch.stages.length) * 100);
+
+        html += `<section class="chapter-block">
+          <div class="chapter-banner">
+            <div class="chapter-header-top">
+              <span class="chapter-kicker">الفصل ${ch.num}</span>
+              <span class="tag grape">${chPct}% مكتمل</span>
+            </div>
+            <h2 class="chapter-name">${ch.title}</h2>
+            <p class="chapter-desc">${ch.desc}</p>
+            <div class="progress-track" style="height:8px; margin-top:4px;">
+              <div class="progress-fill ok" style="width:${chPct}%;"></div>
+            </div>
+          </div>
+          <div class="winding-path">`;
+
+        ch.stages.forEach((st, idx) => {
+          const globalIdx = STAGE_ORDER.indexOf(st.id);
+          const isCompleted = appState.completedStages.includes(st.id);
+          const isUnlocked = globalIdx <= appState.unlockedIndex;
+          const offsetClass = idx % 3 === 1 ? 'offset-right' : (idx % 3 === 2 ? 'offset-left' : '');
+          const circleClass = isCompleted ? 'completed' : (isUnlocked ? 'unlocked' : 'locked');
+          const iconName = isCompleted ? 'check' : (isUnlocked ? 'play' : 'lock');
+          const qCount = QUESTIONS.filter(q => q.stageId === st.id).length;
+          const bestAcc = appState.stageScores[st.id];
+
+          html += `
+            <div class="stage-node-wrap ${offsetClass}">
+              <button type="button" class="stage-circle ${circleClass}" ${isUnlocked ? '' : 'disabled'}
+                onclick="startStage('${st.id}')" aria-label="المرحلة: ${st.title}">
+                ${isUnlocked && !isCompleted ? '<span class="stage-badge-float">ابدأ</span>' : ''}
+                <i data-lucide="${iconName}" width="30" height="30"></i>
+              </button>
+              <div class="stage-title-pill">${st.title}</div>
+              <div class="stage-meta-sub">${qCount} تحديات${bestAcc !== undefined ? ` • دقة ${bestAcc}%` : ''}</div>
+            </div>`;
+        });
+
+        html += `</div></section>`;
+      });
+
+      container.innerHTML = html;
+      refreshIcons();
+    }
+
+    function renderReviewCenter() {
+      const weakBtnCount = document.getElementById('weak-btn-count');
+      const weakBadge = document.getElementById('weak-badge-count');
+      const weakList = document.getElementById('weak-points-list');
+      const srsPrev = document.getElementById('srs-queue-preview');
+
+      if (weakBtnCount) weakBtnCount.textContent = appState.weakPoints.length;
+      if (weakBadge) weakBadge.textContent = `${appState.weakPoints.length} أفكار`;
+
+      if (weakList) {
+        if (appState.weakPoints.length === 0) {
+          weakList.innerHTML = `<p style="margin:0; color:var(--on-surface-variant);">سجل «نقاط ضعفي» نظيف حالياً! عند الخطأ في أي سؤال سيُضاف تلقائياً هنا للتدريب المكثف.</p>`;
+        } else {
+          weakList.innerHTML = appState.weakPoints.map(w => {
+            const ch = CHAPTERS.find(c => c.id === w.chapterId);
+            return `<div class="weak-item">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <strong>${w.concept}</strong>
+                <span class="tag warn">أخطأت ${w.wrongCount}×</span>
+              </div>
+              <span style="font-size:0.82rem; color:var(--on-surface-variant);">${ch ? ch.title : ''}</span>
+            </div>`;
+          }).join('');
+        }
+      }
+
+      if (srsPrev) {
+        const due = getDueQuestions();
+        if (due.length === 0) {
+          srsPrev.innerHTML = `<p style="margin:0; color:var(--on-surface-variant);">لا توجد أسئلة مستحقة الآن؛ ستظهر تلقائياً مع تقدمك في الدراسة.</p>`;
+        } else {
+          srsPrev.innerHTML = due.slice(0, 6).map(q => `
+            <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--outline-variant);">
+              <span style="font-weight:700;">${q.concept}</span>
+              <span class="tag">${q.typeLabel}</span>
+            </div>`).join('');
+        }
+      }
+    }
+
+    function renderDashboard() {
+      const elTotal = document.getElementById('dash-total-answered');
+      const elCorr = document.getElementById('dash-correct');
+      const elWrong = document.getElementById('dash-wrong');
+      const elDue = document.getElementById('dash-due');
+
+      if (elTotal) elTotal.textContent = appState.totalAnswered;
+      if (elCorr) elCorr.textContent = appState.correctCount;
+      if (elWrong) elWrong.textContent = appState.wrongCount;
+      if (elDue) elDue.textContent = getDueQuestions().length;
+
+      const chBox = document.getElementById('dash-chapters-mastery');
+      if (chBox) {
+        chBox.innerHTML = CHAPTERS.map(ch => {
+          const scores = ch.stages.map(st => appState.stageScores[st.id]).filter(v => v !== undefined);
+          const avg = scores.length > 0 ? Math.round(scores.reduce((a, b) => a + b, 0) / ch.stages.length) : 0;
+          return `<div>
+            <div style="display:flex; justify-content:space-between; font-weight:800; font-size:0.9rem; margin-bottom:4px;">
+              <span>الفصل ${ch.num}: ${ch.title}</span>
+              <span>${avg}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill ${avg >= 80 ? 'ok' : ''}" style="width:${avg}%;"></div>
+            </div>
+          </div>`;
+        }).join('');
+      }
+
+      const badgesBox = document.getElementById('dash-badges');
+      if (badgesBox) {
+        badgesBox.innerHTML = BADGES.map(b => {
+          const earned = appState.earnedBadges.includes(b.id);
+          return `<div class="badge-item ${earned ? 'earned' : ''}">
+            <i data-lucide="${b.icon}" width="26" height="26" style="color:${earned ? 'var(--primary)' : 'var(--outline)'};"></i>
+            <strong style="font-size:0.88rem;">${b.title}</strong>
+            <span style="font-size:0.75rem; color:var(--on-surface-variant);">${b.desc}</span>
+          </div>`;
+        }).join('');
+      }
+
+      const histBox = document.getElementById('dash-history');
+      if (histBox) {
+        if (appState.historyLog.length === 0) {
+          histBox.innerHTML = `<p style="margin:0; color:var(--on-surface-variant);">ابدأ بأول مرحلة ليظهر سجل دراستك هنا.</p>`;
+        } else {
+          histBox.innerHTML = appState.historyLog.slice(0, 8).map(h => `
+            <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--outline-variant); font-size:0.88rem;">
+              <span><strong>${h.label}</strong> (${h.date})</span>
+              <span style="font-weight:800; color:var(--positive);">+${h.xp} XP • ${h.acc}%</span>
+            </div>`).join('');
+        }
+      }
+      refreshIcons();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      ['path', 'review', 'dashboard', 'lesson', 'summary'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== tab);
+      });
+
+      const hud = document.getElementById('main-hud');
+      const bnav = document.getElementById('bottom-nav');
+      const inLesson = (tab === 'lesson' || tab === 'summary');
+      if (hud) hud.classList.toggle('hidden', inLesson);
+      if (bnav) bnav.classList.toggle('hidden', inLesson);
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+
+      renderHUD();
+      if (tab === 'path') renderLearningPath();
+      if (tab === 'review') renderReviewCenter();
+      if (tab === 'dashboard') renderDashboard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 5. LESSON ENGINE, REMEDIATION, STEP-BY-STEP SOLVER & MEMORY AMBUSH
+    // =========================================================================
+    function startStage(stageId) {
+      const stageQs = QUESTIONS.filter(q => q.stageId === stageId);
+      const stIdx = STAGE_ORDER.indexOf(stageId);
+      const ch = CHAPTERS.find(c => c.stages.some(s => s.id === stageId));
+      const st = ch ? ch.stages.find(s => s.id === stageId) : null;
+
+      activeSession = {
+        mode: 'stage',
+        stageId: stageId,
+        stageIndex: stIdx,
+        title: `${ch ? 'الفصل ' + ch.num : ''} • ${st ? st.title : ''}`,
+        queue: stageQs.map(q => ({ item: q, isAmbush: false, isRemedial: false })),
+        cursor: 0,
+        earnedXp: 0,
+        correctInSession: 0,
+        totalInSession: 0,
+        ambushInjected: false,
+        stepIndex: 0,
+        selectedOption: null,
+        answered: false
+      };
+
+      switchTab('lesson');
+      renderCurrentQuestion();
+    }
+
+    function startSpecialMode(mode) {
+      let pool = [];
+      let title = '';
+
+      if (mode === 'daily') {
+        title = `التحدي اليومي الشامل`;
+        const shuffled = [...QUESTIONS].sort(() => Math.random() - 0.5);
+        pool = shuffled.slice(0, 5);
+      } else if (mode === 'weak') {
+        title = `تدريب نقاط ضعفي`;
+        const weakIds = appState.weakPoints.map(w => w.qId);
+        pool = QUESTIONS.filter(q => weakIds.includes(q.id));
+        if (pool.length === 0) {
+          pool = [...QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 4);
+        }
+      } else if (mode === 'srs') {
+        title = `جلسة التكرار المتباعد`;
+        pool = getDueQuestions();
+        if (pool.length === 0) {
+          pool = [...QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 4);
+        }
+      } else {
+        title = `مراجعة شاملة لجميع الفصول`;
+        pool = [...QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 8);
+      }
+
+      activeSession = {
+        mode: mode,
+        stageId: null,
+        stageIndex: -1,
+        title: title,
+        queue: pool.map(q => ({ item: q, isAmbush: false, isRemedial: false })),
+        cursor: 0,
+        earnedXp: 0,
+        correctInSession: 0,
+        totalInSession: 0,
+        ambushInjected: true,
+        stepIndex: 0,
+        selectedOption: null,
+        answered: false
+      };
+
+      switchTab('lesson');
+      renderCurrentQuestion();
+    }
+
+    function pickMemoryAmbushQuestion(currentStageIndex) {
+      if (currentStageIndex <= 0) return null;
+      const priorStageIds = STAGE_ORDER.slice(0, currentStageIndex);
+      const priorQs = QUESTIONS.filter(q => priorStageIds.includes(q.stageId));
+      if (priorQs.length === 0) return null;
+
+      // Prioritize weak points from prior chapters, then due SRS, then random prior
+      const weakIds = appState.weakPoints.map(w => w.qId);
+      const weakPrior = priorQs.filter(q => weakIds.includes(q.id));
+      if (weakPrior.length > 0) return weakPrior[Math.floor(Math.random() * weakPrior.length)];
+
+      const duePrior = priorQs.filter(q => {
+        const r = appState.srsMap[q.id];
+        return r && r.dueStep <= appState.stepCounter;
+      });
+      if (duePrior.length > 0) return duePrior[Math.floor(Math.random() * duePrior.length)];
+
+      return priorQs[Math.floor(Math.random() * priorQs.length)];
+    }
+
+    function renderCurrentQuestion() {
+      if (!activeSession) return;
+      if (activeSession.cursor >= activeSession.queue.length) {
+        completeSession();
+        return;
+      }
+
+      const entry = activeSession.queue[activeSession.cursor];
+      const q = entry.item;
+
+      // Progress bar
+      const pBar = document.getElementById('lesson-progress-bar');
+      const cntEl = document.getElementById('lesson-counter');
+      const hdrEl = document.getElementById('lesson-stage-header');
+      const ambBanner = document.getElementById('ambush-notice');
+      const remBanner = document.getElementById('remediation-notice');
+
+      const pct = Math.round((activeSession.cursor / activeSession.queue.length) * 100);
+      if (pBar) pBar.style.width = `${pct}%`;
+      if (cntEl) cntEl.textContent = `${activeSession.cursor + 1} / ${activeSession.queue.length}`;
+
+      // Do NOT disclose source chapter during Memory Ambush!
+      if (hdrEl) {
+        hdrEl.textContent = entry.isAmbush
+          ? `تحدي ذاكرة مفاجئ — اختبر تذكّرك دون معرفة الفصل!`
+          : activeSession.title;
+      }
+      if (ambBanner) ambBanner.classList.toggle('hidden', !entry.isAmbush);
+      if (remBanner) remBanner.classList.toggle('hidden', !entry.isRemedial);
+
+      const container = document.getElementById('question-container');
+      if (!container) return;
+
+      let html = `
+        <div class="q-type-row">
+          <span class="tag ${entry.isAmbush ? 'warn' : ''}">${q.typeLabel}</span>
+          ${!entry.isAmbush && q.concept ? `<span class="tag grape">${q.concept}</span>` : ''}
+        </div>
+        <p class="q-prompt">${q.prompt}</p>
+      `;
+
+      // Diagram if present
+      if (q.diagram) {
+        const diag = renderPhysicsDiagram(q.diagram);
+        if (diag) {
+          html += `<div class="diagram-box">${diag.svg}<span class="diagram-caption">${diag.caption}</span></div>`;
+        }
+      }
+
+      // Render by question type
+      if (q.type === 'numeric_steps') {
+        const st = q.steps[activeSession.stepIndex];
+        html += `
+          <div class="givens-box">
+            <strong>المعطيات:</strong>
+            <ul style="margin:0; padding-right:1.2rem;">${q.givens.map(g => `<li>${g}</li>`).join('')}</ul>
+            <strong style="margin-top:4px; color:var(--primary);">المطلوب: ${q.required}</strong>
+          </div>
+          <div class="step-tracker">
+            ${q.steps.map((_, i) => `
+              <span class="step-dot ${i < activeSession.stepIndex ? 'done' : (i === activeSession.stepIndex ? 'active' : '')}">
+                خطوة ${i + 1}
+              </span>`).join('')}
+          </div>
+          <p style="font-weight:800; margin:0;">${st.prompt}</p>
+        `;
+
+        if (st.mode === 'mcq') {
+          html += `<div class="options-list">
+            ${st.options.map((opt, idx) => `
+              <button type="button" class="option-btn ${activeSession.selectedOption === idx ? 'selected' : ''}"
+                onclick="selectOption(${idx})">${opt}</button>`).join('')}
+          </div>`;
+        } else {
+          html += `<div class="input-group">
+            <label class="input-label" for="step-num-input">أدخل القيمة العددية (${st.unit || 'بدون وحدة'}):</label>
+            <input id="step-num-input" data-role="step-num-input" class="pill-input mono-ltr" type="number" step="any" placeholder="اكتب الرقم هنا...">
+          </div>`;
+        }
+        html += `<div data-role="step-feedback-area"></div>
+          <button type="button" class="btn btn-primary" data-role="submit-answer-btn" onclick="submitNumericStep()">
+            تحقق من الخطوة
+          </button>`;
+      } else if (q.type === 'fill') {
+        html += `
+          <div class="input-group">
+            <label class="input-label" for="fill-text-input">أكمل الفراغ بالإجابة العلمية الصحيحة:</label>
+            <input id="fill-text-input" data-role="fill-text-input" class="pill-input mono-ltr" type="text" placeholder="${q.placeholder || 'اكتب الإجابة...'}">
+          </div>
+          <div data-role="feedback-area"></div>
+          <button type="button" class="btn btn-primary" data-role="submit-answer-btn" onclick="submitStandardAnswer()">
+            تحقق من الإجابة
+          </button>`;
+      } else {
+        html += `
+          <div class="options-list">
+            ${q.options.map((opt, idx) => `
+              <button type="button" class="option-btn ${activeSession.selectedOption === idx ? 'selected' : ''}"
+                data-opt-idx="${idx}" onclick="selectOption(${idx})">
+                <span>${opt}</span>
+              </button>`).join('')}
+          </div>
+          <div data-role="feedback-area"></div>
+          <button type="button" class="btn btn-primary" data-role="submit-answer-btn" onclick="submitStandardAnswer()">
+            تحقق من الإجابة
+          </button>`;
+      }
+
+      container.innerHTML = html;
+      renderMathIn(container);
+      refreshIcons();
+    }
+
+    function selectOption(idx) {
+      if (!activeSession || activeSession.answered) return;
+      activeSession.selectedOption = idx;
+      document.querySelectorAll('.option-btn').forEach((btn, i) => {
+        btn.classList.toggle('selected', i === idx);
+      });
+    }
+
+    function submitNumericStep() {
+      if (!activeSession) return;
+      const qContainer = document.getElementById('question-container');
+      if (!qContainer) return;
+      const entry = activeSession.queue[activeSession.cursor];
+      const q = entry.item;
+      const st = q.steps[activeSession.stepIndex];
+      const fbArea = qContainer.querySelector('[data-role="step-feedback-area"]');
+      if (!fbArea) return;
+
+      let isRight = false;
+      if (st.mode === 'mcq') {
+        if (activeSession.selectedOption === null) {
+          fbArea.innerHTML = `<div class="feedback-panel bad">اختر إحدى الإجابات أولاً للمتابعة.</div>`;
+          return;
+        }
+        isRight = (activeSession.selectedOption === st.answerIndex);
+      } else {
+        const inp = qContainer.querySelector('[data-role="step-num-input"]');
+        const val = inp ? parseFloat(inp.value) : NaN;
+        if (isNaN(val)) {
+          fbArea.innerHTML = `<div class="feedback-panel bad">أدخل قيمة رقمية صحيحة للمتابعة.</div>`;
+          return;
+        }
+        isRight = Math.abs(val - st.expected) <= (st.tolerance || 0.05);
+      }
+
+      if (!isRight) {
+        appState.streak = 0;
+        appState.wrongCount += 1;
+        appState.totalAnswered += 1;
+        updateSRS(q.id, false);
+        saveAppState();
+        fbArea.innerHTML = `<div class="feedback-panel bad">
+          <strong>خطأ في هذه الخطوة!</strong>
+          <span>تلميح للتصحيح: ${st.hint}</span>
+        </div>`;
+        renderMathIn(fbArea);
+        return;
+      }
+
+      // Step correct!
+      activeSession.selectedOption = null;
+      if (activeSession.stepIndex < q.steps.length - 1) {
+        activeSession.stepIndex += 1;
+        renderCurrentQuestion();
+        const nextFb = qContainer.querySelector('[data-role="step-feedback-area"]');
+        if (nextFb) {
+          nextFb.innerHTML = `<div class="feedback-panel ok">أحسنت! خطوة صحيحة — انتقل للخطوة التالية.</div>`;
+        }
+        return;
+      }
+
+      // Final step of numeric problem completed!
+      finalizeQuestionOutcome(true, q.explanation, false);
+    }
+
+    function submitStandardAnswer() {
+      if (!activeSession || activeSession.answered) return;
+      const qContainer = document.getElementById('question-container');
+      if (!qContainer) return;
+      const entry = activeSession.queue[activeSession.cursor];
+      const q = entry.item;
+      const fbArea = qContainer.querySelector('[data-role="feedback-area"]');
+      if (!fbArea) return;
+
+      let isRight = false;
+      if (q.type === 'fill') {
+        const inp = qContainer.querySelector('[data-role="fill-text-input"]');
+        const raw = inp ? inp.value.trim().toLowerCase().replace(/\s+/g, '') : '';
+        if (!raw) {
+          fbArea.innerHTML = `<div class="feedback-panel bad">اكتب إجابتك في الفراغ أولاً.</div>`;
+          return;
+        }
+        isRight = q.accepted.some(acc => acc.toLowerCase().replace(/\s+/g, '') === raw);
+      } else {
+        if (activeSession.selectedOption === null) {
+          fbArea.innerHTML = `<div class="feedback-panel bad">اختر إجابة أولاً قبل التحقق.</div>`;
+          return;
+        }
+        isRight = (activeSession.selectedOption === q.answerIndex);
+        document.querySelectorAll('.option-btn').forEach((btn, i) => {
+          btn.disabled = true;
+          if (i === q.answerIndex) btn.classList.add('correct');
+          else if (i === activeSession.selectedOption && !isRight) btn.classList.add('wrong');
+        });
+      }
+
+      finalizeQuestionOutcome(isRight, q.explanation, !isRight);
+    }
+
+    function finalizeQuestionOutcome(isRight, explanation, injectRemediation) {
+      const qContainer = document.getElementById('question-container');
+      const entry = activeSession.queue[activeSession.cursor];
+      const q = entry.item;
+      activeSession.answered = true;
+      activeSession.totalInSession += 1;
+      appState.totalAnswered += 1;
+
+      if (isRight) {
+        activeSession.correctInSession += 1;
+        const gained = entry.isAmbush ? 20 : (q.type === 'numeric_steps' ? 25 : 15);
+        activeSession.earnedXp += gained;
+        appState.xp += gained;
+        appState.correctCount += 1;
+        appState.streak += 1;
+        if (appState.streak > appState.bestStreak) appState.bestStreak = appState.streak;
+        if (entry.isAmbush) appState.ambushPassed += 1;
+        if (!entry.isRemedial) updateSRS(q.id, true);
+      } else {
+        appState.wrongCount += 1;
+        appState.streak = 0;
+        if (!entry.isRemedial) updateSRS(q.id, false);
+
+        // Inject similar remediation question immediately next!
+        if (injectRemediation && !entry.isRemedial && q.remedialId && REMEDIAL_BANK[q.remedialId]) {
+          activeSession.queue.splice(activeSession.cursor + 1, 0, {
+            item: REMEDIAL_BANK[q.remedialId],
+            isAmbush: false,
+            isRemedial: true
+          });
+        }
+      }
+
+      // Inject Memory Ambush AFTER finishing a non-ambush, non-remedial question (never interrupting a multi-step problem!)
+      if (activeSession.mode === 'stage' && !activeSession.ambushInjected && !entry.isAmbush && !entry.isRemedial && activeSession.stageIndex > 0) {
+        const ambushQ = pickMemoryAmbushQuestion(activeSession.stageIndex);
+        if (ambushQ) {
+          activeSession.ambushInjected = true;
+          const insertPos = activeSession.cursor + (injectRemediation && !isRight ? 2 : 1);
+          activeSession.queue.splice(insertPos, 0, {
+            item: ambushQ,
+            isAmbush: true,
+            isRemedial: false
+          });
+        }
+      }
+
+      checkAndAwardBadges();
+      saveAppState();
+
+      const fbTarget = qContainer ? (qContainer.querySelector('[data-role="feedback-area"]') || qContainer.querySelector('[data-role="step-feedback-area"]')) : null;
+      const submitBtn = qContainer ? qContainer.querySelector('[data-role="submit-answer-btn"]') : null;
+      if (submitBtn) submitBtn.classList.add('hidden');
+
+      if (fbTarget) {
+        fbTarget.innerHTML = `
+          <div class="feedback-panel ${isRight ? 'ok' : 'bad'}">
+            <strong style="font-size:1.05rem;">${isRight ? 'إجابة صحيحة! أحسنت' : 'إجابة غير دقيقة — لنراجعها معاً'}</strong>
+            <p style="margin:0;">${explanation}</p>
+            ${!isRight && !entry.isRemedial ? '<small>سنطرح لك الآن سؤالاً مشابهاً للتأكد من فهم الفكرة.</small>' : ''}
+            <button type="button" class="btn ${isRight ? 'btn-ok' : 'btn-primary'}" onclick="nextQuestion()" style="margin-top:6px;">
+              متابعة
+            </button>
+          </div>`;
+        renderMathIn(fbTarget);
+      }
+    }
+
+    function nextQuestion() {
+      if (!activeSession) return;
+      activeSession.cursor += 1;
+      activeSession.stepIndex = 0;
+      activeSession.selectedOption = null;
+      activeSession.answered = false;
+      renderCurrentQuestion();
+    }
+
+    function completeSession() {
+      const acc = activeSession.totalInSession > 0
+        ? Math.round((activeSession.correctInSession / activeSession.totalInSession) * 100)
+        : 100;
+
+      if (activeSession.mode === 'stage' && activeSession.stageId) {
+        if (!appState.completedStages.includes(activeSession.stageId)) {
+          appState.completedStages.push(activeSession.stageId);
+        }
+        const prevBest = appState.stageScores[activeSession.stageId] || 0;
+        appState.stageScores[activeSession.stageId] = Math.max(prevBest, acc);
+
+        if (activeSession.stageIndex + 1 > appState.unlockedIndex && activeSession.stageIndex + 1 < STAGE_ORDER.length) {
+          appState.unlockedIndex = activeSession.stageIndex + 1;
+        }
+      } else if (activeSession.mode === 'daily') {
+        const bonus = 40;
+        appState.xp += bonus;
+        activeSession.earnedXp += bonus;
+        appState.dailyCompletedDate = new Date().toISOString().slice(0, 10);
+      }
+
+      appState.historyLog.unshift({
+        label: activeSession.title,
+        xp: activeSession.earnedXp,
+        acc: acc,
+        date: new Date().toLocaleDateString('ar-EG')
+      });
+      if (appState.historyLog.length > 25) appState.historyLog.pop();
+
+      checkAndAwardBadges();
+      saveAppState();
+
+      const sumTitle = document.getElementById('summary-title');
+      const sumSub = document.getElementById('summary-sub');
+      const sumXp = document.getElementById('summary-xp');
+      const sumAcc = document.getElementById('summary-acc');
+      if (sumTitle) sumTitle.textContent = activeSession.mode === 'stage' ? `أتممت المرحلة بنجاح!` : `أتممت جلسة التدريب!`;
+      if (sumSub) sumSub.textContent = activeSession.title;
+      if (sumXp) sumXp.textContent = `+${activeSession.earnedXp} XP`;
+      if (sumAcc) sumAcc.textContent = `${acc}%`;
+
+      activeSession = null;
+      switchTab('summary');
+    }
+
+    function exitLesson() {
+      activeSession = null;
+      switchTab('path');
+    }
+
+    function finishSummaryToPath() {
+      switchTab('path');
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `اضغط مرة أخرى لتأكيد المسح`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `إعادة ضبط التقدم`;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveAppState();
+      switchTab('path');
+    }
+
+    // =========================================================================
+    // 6. INITIALIZATION
+    // =========================================================================
+    (async function initApp() {
+      await loadAppState();
+      renderHUD();
+      renderLearningPath();
+      refreshIcons();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    })();
+  </script>
+</body>
+</html>
